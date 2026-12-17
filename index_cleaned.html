@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آرشی دیگر | آرتین سعیدپور</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Estedad:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<style>
+* { font-family: 'Estedad', sans-serif; margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+:root {
+    --bg: #060914; --bg-2: #0a1024;
+    --surface: rgba(18,25,45,0.7);
+    --surface-2: rgba(255,255,255,0.04);
+    --surface-3: rgba(255,255,255,0.08);
+    --border: rgba(255,255,255,0.07);
+    --text: #e8ecf5; --text-dim: #94a3b8; --text-dim2: #64748b;
+    --accent: #fbbf24; --accent-2: #f59e0b;
+    --accent-rgb: 251,191,36;
+    --success: #22c55e; --danger: #ef4444;
+}
+body.light {
+    --bg: #f4f7fc; --bg-2: #e8eef8;
+    --surface: rgba(255,255,255,0.9);
+    --surface-2: rgba(0,0,0,0.04);
+    --surface-3: rgba(0,0,0,0.07);
+    --border: rgba(0,0,0,0.08);
+    --text: #0f172a; --text-dim: #475569; --text-dim2: #64748b;
+}
+body[data-accent="blue"] { --accent: #3b82f6; --accent-2: #2563eb; --accent-rgb: 59,130,246; }
+body[data-accent="pink"] { --accent: #ec4899; --accent-2: #db2777; --accent-rgb: 236,72,153; }
+body[data-accent="green"] { --accent: #22c55e; --accent-2: #16a34a; --accent-rgb: 34,197,94; }
+body[data-accent="purple"] { --accent: #a855f7; --accent-2: #9333ea; --accent-rgb: 168,85,247; }
+body[data-accent="red"] { --accent: #ef4444; --accent-2: #dc2626; --accent-rgb: 239,68,68; }
+
+body { background: var(--bg); color: var(--text); overflow-x: hidden; cursor: none; min-height: 100vh; transition: background 0.3s, color 0.3s; }
+a, button { cursor: none; }
+@media (max-width: 768px) { body { cursor: auto; } a, button { cursor: pointer; } #cursor-dot, #cursor-ring { display:none !important; } }
+
+/* ============ نشانگر ============ */
+#cursor-dot, #cursor-ring { position: fixed; top:0; left:0; pointer-events:none; z-index:9999; border-radius:50%; }
+#cursor-dot { width:7px; height:7px; background: var(--accent); transform: translate(-50%,-50%); z-index:10000; box-shadow: 0 0 10px var(--accent); }
+#cursor-ring { width:42px; height:42px; border:1.5px solid rgba(var(--accent-rgb),0.55); transform: translate(-50%,-50%); transition: width 0.25s, height 0.25s, border-color 0.25s, background 0.25s; z-index:9999; }
+body.cursor-hover #cursor-ring { width:64px; height:64px; border-color: var(--accent); background: rgba(var(--accent-rgb),0.12); }
+body.cursor-bow #cursor-ring { border-style: dashed; border-color: var(--accent); }
+
+/* ============ نوار پیشرفت اسکرول ============ */
+#scroll-progress { position: fixed; top: 0; right: 0; height: 3px; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); z-index: 100; box-shadow: 0 0 12px var(--accent); }
+
+/* ============ پری‌لودر سینمایی ============ */
+#preloader { position: fixed; inset:0; background: radial-gradient(ellipse at center, #0a1024 0%, #03050a 100%); z-index:10000; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow: hidden; }
+.pre-bg-particles { position: absolute; inset: 0; pointer-events: none; }
+.pre-p { position: absolute; background: var(--accent); border-radius: 50%; box-shadow: 0 0 10px var(--accent); opacity: 0; }
+
+.pre-stage { position: relative; width: 280px; height: 280px; display:flex; align-items:center; justify-content:center; margin-bottom: 44px; }
+.pre-core { position: absolute; width: 30px; height: 30px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 60px var(--accent), 0 0 120px var(--accent); z-index: 5; }
+.pre-ring { position: absolute; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; }
+.pre-ring-1 { inset: 0; }
+.pre-ring-2 { inset: 20px; border-color: var(--accent-2); }
+.pre-ring-3 { inset: 45px; border-color: rgba(var(--accent-rgb),0.6); }
+.pre-ring-4 { inset: 70px; border-color: rgba(var(--accent-rgb),0.4); }
+.pre-ring-5 { inset: 95px; border-color: rgba(var(--accent-rgb),0.25); }
+
+.pre-bow { position: absolute; z-index: 3; }
+.pre-bow i { font-size: 5rem; color: var(--accent); filter: drop-shadow(0 0 40px var(--accent)); display: block; }
+
+.pre-title { font-size: 2.8rem; font-weight: 900; background: linear-gradient(90deg, var(--accent), #fff, var(--accent)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shineText 2s linear infinite; margin-bottom: 8px; opacity: 0; }
+@keyframes shineText { to { background-position: 200% 0; } }
+.pre-subtitle { font-size: 1rem; color: var(--text-dim); margin-bottom: 30px; opacity: 0; }
+.pre-bar-wrap { width: 320px; max-width: 85vw; height: 6px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; margin-bottom: 18px; opacity: 0; position: relative; }
+.pre-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent)); background-size: 200% 100%; border-radius: 99px; box-shadow: 0 0 20px var(--accent); animation: shineText 1.2s linear infinite; }
+.pre-percent { font-size: 1.8rem; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; opacity: 0; text-shadow: 0 0 25px var(--accent); }
+
+/* فلش نهایی */
+#pre-flash { position: fixed; inset: 0; background: white; opacity: 0; pointer-events: none; z-index: 9999; }
+
+/* ============ پس‌زمینه ============ */
+#bg-canvas { position: fixed; inset:0; z-index:0; pointer-events:none; }
+.bg-glow { position: fixed; border-radius:50%; filter: blur(130px); z-index:0; pointer-events:none; }
+.bg-glow-1 { width:750px; height:750px; background: var(--accent); top:-280px; right:-220px; opacity:0.24; animation: floatGlow 16s ease-in-out infinite; }
+.bg-glow-2 { width:650px; height:650px; background:#3b82f6; bottom:-280px; left:-220px; opacity:0.2; animation: floatGlow 19s ease-in-out infinite reverse; }
+.bg-glow-3 { width:450px; height:450px; background:#a855f7; top:45%; left:35%; opacity:0.14; animation: floatGlow 23s ease-in-out infinite; }
+.bg-glow-4 { width:400px; height:400px; background:#06b6d4; top:10%; left:10%; opacity:0.1; animation: floatGlow 26s ease-in-out infinite; }
+@keyframes floatGlow { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(60px, 50px) scale(1.1); } }
+.content-layer { position: relative; z-index:1; min-height: 100vh; }
+
+/* ============ انیمیشن‌ها ============ */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+.fade-up { animation: fadeUp 0.5s cubic-bezier(0.22,1,0.36,1) both; }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+.animate-float { animation: float 5s ease-in-out infinite; }
+@keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.3); } 100% { transform: scale(1); } }
+.pop { animation: pop 0.35s ease; }
+@keyframes shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-10px); } 40% { transform: translateX(10px); } 60% { transform: translateX(-8px); } 80% { transform: translateX(8px); } }
+.shake { animation: shake 0.4s ease; }
+@keyframes pulseGlow { 0%,100% { box-shadow: 0 0 25px rgba(var(--accent-rgb),0.4); } 50% { box-shadow: 0 0 60px rgba(var(--accent-rgb),0.85); } }
+.glow { animation: pulseGlow 2.5s infinite; }
+@keyframes rotateBorder { to { transform: rotate(360deg); } }
+
+/* ============ شیشه‌ای ============ */
+.glass { background: var(--surface); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid var(--border); box-shadow: 0 8px 32px rgba(0,0,0,0.12); }
+.glass-accent { background: rgba(var(--accent-rgb),0.06); backdrop-filter: blur(18px); border: 1px solid rgba(var(--accent-rgb),0.28); }
+
+/* ============ ناوبری ============ */
+.nav-tabs { display: flex; gap: 4px; overflow-x: auto; }
+.nav-tabs::-webkit-scrollbar { height: 0; }
+.nav-tab { position: relative; padding: 10px 14px; border-radius: 12px; font-weight: 700; font-size: 13px; transition: all 0.25s ease; color: var(--text-dim); display: flex; align-items: center; gap: 6px; border: 1px solid transparent; white-space: nowrap; }
+.nav-tab:hover { color: var(--text); background: var(--surface-2); }
+.nav-tab.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #060914; box-shadow: 0 8px 25px rgba(var(--accent-rgb),0.4); }
+.nav-tab i { font-size: 14px; }
+@media (max-width: 1100px) { .nav-tab span { display: none; } .nav-tab { padding: 10px; } }
+
+.mobile-nav { display: none; position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 50; background: var(--surface); backdrop-filter: blur(20px); border: 1px solid var(--border); border-radius: 20px; padding: 8px; box-shadow: 0 10px 40px rgba(0,0,0,0.35); gap: 4px; }
+.mobile-nav-btn { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 14px; font-size: 16px; color: var(--text-dim); transition: all 0.25s; }
+.mobile-nav-btn.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #060914; }
+@media (max-width: 768px) {
+    .nav-tabs { display: none; }
+    .mobile-nav { display: flex; }
+    .content-layer { padding-bottom: 90px; }
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+.tilt-card { transform-style: preserve-3d; transition: transform 0.15s ease; will-change: transform; }
+
+/* ============ بازی ============ */
+.option-btn { transition: all 0.2s ease; border: 2px solid var(--border); background: var(--surface-2); color: var(--text); position: relative; overflow: hidden; }
+.option-btn:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-3px); background: rgba(var(--accent-rgb),0.1); box-shadow: 0 8px 25px rgba(var(--accent-rgb),0.2); }
+.option-correct { background: rgba(34,197,94,0.22) !important; border-color: #22c55e !important; color: #86efac !important; box-shadow: 0 0 30px rgba(34,197,94,0.4) !important; }
+body.light .option-correct { color: #166534 !important; }
+.option-wrong { background: rgba(239,68,68,0.22) !important; border-color: #ef4444 !important; color: #fca5a5 !important; }
+body.light .option-wrong { color: #991b1b !important; }
+.option-btn:disabled { cursor: not-allowed; opacity: 0.85; }
+.progress-bar { transition: width 0.5s cubic-bezier(0.22,1,0.36,1); }
+.heart { display: inline-block; }
+.timer-ring { transition: stroke-dashoffset 1s linear; }
+
+.sub-tab { padding: 9px 16px; border-radius: 11px; font-weight: 700; font-size: 12px; transition: all 0.2s ease; }
+.sub-tab.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #060914; box-shadow: 0 4px 15px rgba(var(--accent-rgb),0.35); }
+.sub-tab:not(.active) { background: var(--surface-2); color: var(--text-dim); }
+.sub-tab:not(.active):hover { background: var(--surface-3); color: var(--text); }
+
+/* ============ بخش درباره ============ */
+.about-glow { position: relative; overflow: hidden; }
+.about-glow::before { content:''; position: absolute; inset:-2px; background: conic-gradient(from 0deg, transparent, var(--accent), transparent 30%, transparent 50%, var(--accent-2), transparent 80%, transparent); animation: rotateBorder 6s linear infinite; border-radius: inherit; }
+.about-glow::after { content:''; position: absolute; inset: 2px; background: var(--bg); border-radius: inherit; }
+.about-glow > * { position: relative; z-index: 1; }
+.avatar-ring { position: relative; display: inline-block; }
+.avatar-ring::before { content:''; position: absolute; inset:-8px; border-radius:50%; border: 2px dashed rgba(var(--accent-rgb),0.4); animation: rotateBorder 20s linear infinite; }
+.avatar-ring::after { content:''; position: absolute; inset:-16px; border-radius:50%; border: 1px solid rgba(var(--accent-rgb),0.15); animation: rotateBorder 30s linear infinite reverse; }
+
+.flashcard { perspective: 1000px; height: 220px; }
+.flashcard-inner { position: relative; width: 100%; height: 100%; transition: transform 0.7s cubic-bezier(0.22,1,0.36,1); transform-style: preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+.flashcard-front, .flashcard-back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 20px; display: flex; align-items: center; justify-content: center; padding: 20px; text-align: center; }
+.flashcard-front { background: var(--surface); border: 1px solid var(--border); }
+.flashcard-back { background: rgba(var(--accent-rgb),0.12); border: 1px solid rgba(var(--accent-rgb),0.35); transform: rotateY(180deg); }
+
+.match-item { padding: 14px; border-radius: 12px; cursor: pointer; transition: all 0.2s ease; border: 2px solid var(--border); background: var(--surface-2); font-weight: 700; font-size: 14px; text-align: center; }
+.match-item:hover:not(.matched):not(.selected) { border-color: var(--accent); background: rgba(var(--accent-rgb),0.08); transform: translateY(-2px); }
+.match-item.selected { border-color: var(--accent); background: rgba(var(--accent-rgb),0.2); box-shadow: 0 0 20px rgba(var(--accent-rgb),0.3); }
+.match-item.matched { opacity: 0.35; cursor: default; border-color: var(--success); background: rgba(34,197,94,0.15); }
+.match-item.wrong { border-color: var(--danger); background: rgba(239,68,68,0.15); animation: shake 0.4s ease; }
+
+.powerup-btn { padding: 8px 12px; border-radius: 10px; font-weight: 700; font-size: 12px; transition: all 0.2s; display: flex; align-items: center; gap: 6px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+.powerup-btn:hover:not(:disabled) { border-color: var(--accent); background: rgba(var(--accent-rgb),0.1); transform: translateY(-2px); }
+.powerup-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+.achievement { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); transition: all 0.3s ease; }
+.achievement.unlocked { background: rgba(var(--accent-rgb),0.1); border-color: rgba(var(--accent-rgb),0.4); }
+.achievement.unlocked .ach-icon { color: var(--accent); }
+.achievement:not(.unlocked) { opacity: 0.55; }
+.ach-icon { font-size: 24px; color: var(--text-dim2); }
+
+.switch { position: relative; width: 48px; height: 26px; background: var(--surface-3); border-radius: 99px; cursor: pointer; transition: all 0.3s ease; display: inline-block; }
+.switch::after { content:''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; background: var(--text-dim); border-radius: 50%; transition: all 0.3s ease; }
+.switch.on { background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.switch.on::after { left: 25px; background: #fff; }
+
+.accent-dot { width: 34px; height: 34px; border-radius: 50%; cursor: pointer; transition: all 0.25s; border: 3px solid transparent; }
+.accent-dot.active { border-color: var(--text); transform: scale(1.15); box-shadow: 0 0 20px rgba(var(--accent-rgb),0.6); }
+
+.timeline-item { position: relative; padding-right: 32px; padding-bottom: 24px; }
+.timeline-item::before { content: ''; position: absolute; right: 7px; top: 8px; width: 12px; height: 12px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 18px var(--accent); }
+.timeline-item::after { content: ''; position: absolute; right: 12px; top: 20px; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--accent), transparent); }
+.timeline-item:last-child::after { display: none; }
+
+.char-card { position: relative; overflow: hidden; }
+.char-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at top left, rgba(var(--accent-rgb),0.15), transparent 60%); pointer-events: none; }
+
+.gradient-text { background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shineText 4s linear infinite; }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--accent), var(--accent-2)); border-radius: 99px; }
+
+@media print {
+    #preloader, #bg-canvas, nav, footer, #cursor-dot, #cursor-ring, .bg-glow, .no-print, .mobile-nav, #scroll-progress { display: none !important; }
+    body { background: white !important; color: black !important; cursor: auto; }
+    .glass, .glass-accent { background: white !important; border: 1px solid #ddd !important; box-shadow: none !important; backdrop-filter: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+
+<!-- ============ پری‌لودر سینمایی ============ -->
+<div id="preloader">
+    <div class="pre-bg-particles" id="pre-particles"></div>
+    <div class="pre-stage">
+        <div class="pre-core" id="pre-core"></div>
+        <div class="pre-ring pre-ring-1"></div>
+        <div class="pre-ring pre-ring-2"></div>
+        <div class="pre-ring pre-ring-3"></div>
+        <div class="pre-ring pre-ring-4"></div>
+        <div class="pre-ring pre-ring-5"></div>
+        <div class="pre-bow" id="pre-bow"><i class="fa-solid fa-bow-arrow"></i></div>
+    </div>
+    <div class="pre-title" id="pre-title">آرشی دیگر</div>
+    <div class="pre-subtitle" id="pre-subtitle">سفری حماسی به دل شعر</div>
+    <div class="pre-bar-wrap"><div class="pre-bar" id="pre-bar"></div></div>
+    <div class="pre-percent" id="pre-percent">۰٪</div>
+</div>
+<div id="pre-flash"></div>
+
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+<canvas id="bg-canvas"></canvas>
+<div class="bg-glow bg-glow-1"></div>
+<div class="bg-glow bg-glow-2"></div>
+<div class="bg-glow bg-glow-3"></div>
+<div class="bg-glow bg-glow-4"></div>
+
+<div class="content-layer">
+
+<!-- ناوبری -->
+<nav class="glass border-b no-print" style="border-color: var(--border); position: sticky; top:0; z-index:50;">
+    <div class="max-w-7xl mx-auto px-3 md:px-6 py-3 flex items-center justify-between gap-2">
+        <button onclick="switchTab('home')" class="flex items-center gap-2 flex-shrink-0">
+            <i class="fa-solid fa-bow-arrow text-xl md:text-2xl" style="color: var(--accent); filter: drop-shadow(0 0 8px var(--accent));"></i>
+            <span class="font-black text-base md:text-lg hidden sm:inline gradient-text">آرشی دیگر</span>
+        </button>
+        <div class="nav-tabs">
+            <button class="nav-tab active" data-tab="home" onclick="switchTab('home')"><i class="fa-solid fa-house"></i><span>خانه</span></button>
+            <button class="nav-tab" data-tab="lesson" onclick="switchTab('lesson')"><i class="fa-solid fa-book-open"></i><span>درس</span></button>
+            <button class="nav-tab" data-tab="game" onclick="switchTab('game')"><i class="fa-solid fa-gamepad"></i><span>بازی</span></button>
+            <button class="nav-tab" data-tab="progress" onclick="switchTab('progress')"><i class="fa-solid fa-chart-line"></i><span>پیشرفت</span></button>
+            <button class="nav-tab" data-tab="settings" onclick="switchTab('settings')"><i class="fa-solid fa-gear"></i><span>تنظیمات</span></button>
+            <button class="nav-tab" data-tab="about" onclick="switchTab('about')"><i class="fa-solid fa-user-astronaut"></i><span>درباره</span></button>
+        </div>
+    </div>
+</nav>
+
+<!-- منوی موبایل - با About -->
+<div class="mobile-nav no-print">
+    <button class="mobile-nav-btn active" data-mtab="home" onclick="switchTab('home')"><i class="fa-solid fa-house"></i></button>
+    <button class="mobile-nav-btn" data-mtab="lesson" onclick="switchTab('lesson')"><i class="fa-solid fa-book-open"></i></button>
+    <button class="mobile-nav-btn" data-mtab="game" onclick="switchTab('game')"><i class="fa-solid fa-gamepad"></i></button>
+    <button class="mobile-nav-btn" data-mtab="progress" onclick="switchTab('progress')"><i class="fa-solid fa-chart-line"></i></button>
+    <button class="mobile-nav-btn" data-mtab="settings" onclick="switchTab('settings')"><i class="fa-solid fa-gear"></i></button>
+    <button class="mobile-nav-btn" data-mtab="about" onclick="switchTab('about')"><i class="fa-solid fa-user-astronaut"></i></button>
+</div>
+
+<!-- تب خانه -->
+<section class="tab-content active" id="tab-home">
+    <div class="min-h-[calc(100vh-68px)] flex flex-col items-center justify-center text-center px-4 py-12 relative" id="hero-section">
+        <div class="absolute inset-0 pointer-events-none overflow-hidden" id="hero-parallax">
+            <i class="fa-solid fa-bow-arrow absolute top-[15%] right-[10%] text-8xl animate-float" style="color: rgba(var(--accent-rgb),0.08);" data-speed="0.3"></i>
+            <i class="fa-solid fa-star absolute top-[25%] left-[12%] text-5xl animate-float" style="color: rgba(var(--accent-rgb),0.1); animation-delay: 1s;" data-speed="0.5"></i>
+            <i class="fa-solid fa-shield-halved absolute bottom-[20%] right-[15%] text-7xl animate-float" style="color: rgba(var(--accent-rgb),0.08); animation-delay: 2s;" data-speed="0.4"></i>
+            <i class="fa-solid fa-feather absolute top-[60%] left-[8%] text-6xl animate-float" style="color: rgba(var(--accent-rgb),0.1); animation-delay: 0.5s;" data-speed="0.6"></i>
+        </div>
+        <div class="hero-icon animate-float mb-6 relative">
+            <div class="absolute inset-0 blur-3xl rounded-full" style="background: rgba(var(--accent-rgb),0.4);"></div>
+            <i class="fa-solid fa-bow-arrow text-7xl md:text-9xl relative" style="color: var(--accent); filter: drop-shadow(0 0 55px rgba(var(--accent-rgb),0.8));"></i>
+        </div>
+        <h1 class="text-5xl md:text-7xl lg:text-8xl font-black mb-4 leading-tight">
+            <span class="gradient-text" id="typed-title"></span>
+        </h1>
+        <p class="hero-subtitle text-base md:text-xl max-w-2xl leading-relaxed mb-10 px-4" style="color: var(--text-dim);">
+            سفری حماسی به دل درس دهم فارسی نهم؛ جایی که کلمات زنده می‌شوند، ایمان سلاح می‌گردد و هر دانش‌آموز، <span style="color: var(--accent); font-weight:700;">قهرمان</span> می‌شود.
+        </p>
+        <div class="hero-buttons flex flex-wrap items-center justify-center gap-3 md:gap-4 mb-12">
+            <button onclick="switchTab('game')" class="glow px-8 md:px-10 py-4 md:py-5 rounded-2xl font-black text-base md:text-lg flex items-center gap-2" style="background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #060914;">
+                <i class="fa-solid fa-gamepad"></i> شروع بازی
+            </button>
+            <button onclick="switchTab('lesson')" class="px-8 md:px-10 py-4 md:py-5 rounded-2xl border-2 font-bold flex items-center gap-2" style="border-color: var(--border);">
+                <i class="fa-solid fa-book-open"></i> مطالعه درس
+            </button>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 max-w-4xl w-full px-4" id="home-stats"></div>
+    </div>
+</section>
+
+<!-- تب درس -->
+<section class="tab-content" id="tab-lesson">
+    <div class="max-w-6xl mx-auto px-4 py-10 md:py-14">
+        <div class="text-center mb-8">
+            <div class="inline-block px-4 py-1.5 rounded-full glass-accent text-xs font-bold mb-3" style="color: var(--accent);">بخش آموزشی</div>
+            <h2 class="text-3xl md:text-5xl font-black mb-2"><i class="fa-solid fa-book ml-2" style="color: var(--accent);"></i> <span class="gradient-text">متن و مفاهیم درس</span></h2>
+            <p class="text-sm" style="color: var(--text-dim);">درس دهم فارسی نهم | آرشی دیگر</p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-2 mb-8">
+            <button onclick="showSubTab('sub-lesson')" class="sub-tab active" id="btn-sub-lesson"><i class="fa-solid fa-scroll ml-1"></i> متن</button>
+            <button onclick="showSubTab('sub-vocab')" class="sub-tab" id="btn-sub-vocab"><i class="fa-solid fa-spell-check ml-1"></i> واژگان</button>
+            <button onclick="showSubTab('sub-rhetoric')" class="sub-tab" id="btn-sub-rhetoric"><i class="fa-solid fa-feather ml-1"></i> آرایه‌ها</button>
+            <button onclick="showSubTab('sub-concepts')" class="sub-tab" id="btn-sub-concepts"><i class="fa-solid fa-lightbulb ml-1"></i> مفاهیم</button>
+            <button onclick="showSubTab('sub-characters')" class="sub-tab" id="btn-sub-characters"><i class="fa-solid fa-user-shield ml-1"></i> شخصیت‌ها</button>
+            <button onclick="showSubTab('sub-timeline')" class="sub-tab" id="btn-sub-timeline"><i class="fa-solid fa-timeline ml-1"></i> خط زمانی</button>
+            <button onclick="showSubTab('sub-exam')" class="sub-tab" id="btn-sub-exam"><i class="fa-solid fa-file-pen ml-1"></i> راهنمای امتحان</button>
+            <button onclick="showSubTab('sub-summary')" class="sub-tab" id="btn-sub-summary"><i class="fa-solid fa-file-lines ml-1"></i> جزوه</button>
+        </div>
+        <div id="sub-lesson" class="glass rounded-3xl p-5 md:p-10 leading-[2.3] text-sm md:text-base space-y-4">
+            <p style="color: var(--text);"><span style="color: var(--accent); font-weight:700;">جنگ، جنگی نابرابر بود / جنگ، جنگی فوق‌باور بود / کیسه‌های خاکی و خونی / خط مرزی را جدا می‌کرد.</span></p>
+            <p style="color: var(--text-dim);">دشمن بدعهد و بی‌انصاف / با هجوم بی‌امان خود / مرزها را جابه‌جا می‌کرد.</p>
+            <hr style="border-color: var(--border);">
+            <p style="color: var(--text-dim);">از میان آتش و باروت / می‌وزید از هر طرف، هر جا / تیرهای وحشی و سرکش / موشک و خمپاره و ترکش / آن طرف، نصف جهان / با تانک‌های آتشین در راه / این طرف، ایرانیان تنها / این طرف، تنها سلاح جنگ، ایمان بود.</p>
+            <hr style="border-color: var(--border);">
+            <p style="color: var(--text-dim);">خانه‌های خاک و خون خورده / مهد شیران و دلیران بود / شهر خونین، شهر خرمشهر / در غروب آفتاب خویش / چشم در چشم افق می‌دوخت / در دهان تانک‌ها می‌سوخت.</p>
+            <hr style="border-color: var(--border);">
+            <p style="color: var(--text-dim);">در چنان حالی هراس‌انگیز / شهر از آن سوی سنگرها / شیرمردان را صدا می‌زد: / «آی، ای مردان نام‌آور / ای همیشه نامتان پیروز / بی‌گمان امروز / فصلی از تکرار تاریخ است / گر بماند دشمن، از هر سو / خانه‌هامان تنگ خواهد شد / ناممان در دفتر تاریخ / کوچک و کم‌رنگ خواهد شد.»</p>
+            <hr style="border-color: var(--border);">
+            <p style="color: var(--text-dim);">خون میان سنگر آزادگان جوشید / مثل یک موج خروشان شد / کودکی از دامن این موج بیرون جست / از کمند آرزوها رست / چشم او در چشم دشمن بود / دست او در دست نارنجک.</p>
+            <hr style="border-color: var(--border);">
+            <p style="color: var(--text-dim);">جنگ، جنگی نابرابر بود / جنگ، جنگی فوق‌باور بود / کودک تنها، به روی خاکریز آمد / صد هزاران چشم، قاب عکس کودک ما شد / خط دشمن، گیج و سرگردان / چشم‌ها از این و آن پرسان: / «کیست این کودک؟ / او چه می‌خواهد از این میدان؟! / صحنهٔ جانبازی است اینجا؟! / یا زمین بازی است اینجا؟!»</p>
+            <hr style="border-color: var(--border);">
+            <p style="color: var(--text-dim);">دشمنان کوردل، امّا / در دلش خورشید ایمان را نمی‌دیدند / تیغ آتش‌خیز «دستان» را نمی‌دیدند / در نگاهش خشم و آتش را نمی‌دیدند / بر کمانش تیر «آرش» را نمی‌دیدند / در رگش، خون «سیاوش» را نمی‌دیدند.</p>
+            <hr style="border-color: var(--border);">
+            <p style="color: var(--text-dim);">کودک ما بغض خود را خورد / چشم در چشمان دشمن کرد / با صدایی صاف و روشن گفت: / «آی، ای دشمن! / من حسین کوچک ایران زمین هستم / یک‌تنه با تانک می‌جنگم / مثل کوهی آهنین هستم.»</p>
+            <hr style="border-color: var(--border);">
+            <p style="color: var(--text-dim);">ناگهان تکبیر، پر وا کرد / در میان آتش و باروت غوغا کرد / کودکی از جنس نارنجک / در دهان تانک‌ها افتاد...</p>
+            <hr style="border-color: var(--border);">
+            <p style="color: var(--text-dim);">لحظه‌ای دیگر / از تمام تانک‌ها، تنها / تلّی از خاکستر خاموش / ماند روی دست‌های دشت / آسمان از شوق، دف می‌زد / شطّ خرمشهر، کف می‌زد / شهر یک‌باره به خویش آمد / چشم اشک‌آلوده را وا کرد / بر فراز گنبدی زیبا / در سه رنگ جاودان ما / قصهٔ تکرار آرش را / باز هم خواند و تماشا کرد.</p>
+            <button onclick="speakLesson()" class="mt-6 px-5 py-3 rounded-xl font-bold text-sm" style="background: linear-gradient(135deg, var(--accent), var(--accent-2)); color:#060914;">
+                <i class="fa-solid fa-volume-high ml-2"></i> خواندن صوتی شعر
+            </button>
+        </div>
+        <div id="sub-vocab" class="hidden"><div id="vocab-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-3"></div></div>
+        <div id="sub-rhetoric" class="hidden"><div id="rhetoric-grid" class="space-y-3"></div></div>
+        <div id="sub-concepts" class="hidden"><div id="concepts-grid" class="space-y-3"></div></div>
+        <div id="sub-characters" class="hidden"><div id="characters-grid" class="space-y-3"></div></div>
+        <div id="sub-timeline" class="hidden"><div id="timeline-grid"></div></div>
+        <div id="sub-exam" class="hidden"><div id="exam-grid" class="space-y-3"></div></div>
+        <div id="sub-summary" class="hidden"><div id="summary-content"></div></div>
+    </div>
+</section>
+
+<!-- تب بازی -->
+<section class="tab-content" id="tab-game">
+    <div class="max-w-5xl mx-auto px-4 py-10 md:py-14">
+        <div class="text-center mb-8">
+            <div class="inline-block px-4 py-1.5 rounded-full glass-accent text-xs font-bold mb-3" style="color: var(--accent);">میدان بازی</div>
+            <h2 class="text-3xl md:text-5xl font-black mb-2"><i class="fa-solid fa-gamepad ml-2" style="color: var(--accent);"></i> <span class="gradient-text">بازی‌ها</span></h2>
+            <p class="text-sm" style="color: var(--text-dim);">حالت بازی را انتخاب کن</p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-2 mb-8">
+            <button onclick="showGameMode('quiz')" class="sub-tab active" id="btn-game-quiz"><i class="fa-solid fa-bow-arrow ml-1"></i> کوییز</button>
+            <button onclick="showGameMode('flashcards')" class="sub-tab" id="btn-game-flashcards"><i class="fa-solid fa-clone ml-1"></i> فلش‌کارت</button>
+            <button onclick="showGameMode('matching')" class="sub-tab" id="btn-game-matching"><i class="fa-solid fa-puzzle-piece ml-1"></i> تطبیق</button>
+            <button onclick="showGameMode('twoplayer')" class="sub-tab" id="btn-game-twoplayer"><i class="fa-solid fa-users ml-1"></i> دو نفره</button>
+        </div>
+        <div id="game-quiz">
+            <div id="quiz-selector">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+                    <button onclick="startQuiz('normal')" class="quiz-mode-card glass rounded-2xl p-5 text-center tilt-card">
+                        <i class="fa-solid fa-bullseye text-3xl mb-2" style="color: var(--accent);"></i>
+                        <div class="font-black text-sm">معمولی</div>
+                        <div class="text-xs mt-1" style="color: var(--text-dim);">۱۵ سؤال، ۳ جان</div>
+                    </button>
+                    <button onclick="startQuiz('speed')" class="quiz-mode-card glass rounded-2xl p-5 text-center tilt-card">
+                        <i class="fa-solid fa-bolt text-3xl mb-2" style="color: var(--accent);"></i>
+                        <div class="font-black text-sm">سرعت</div>
+                        <div class="text-xs mt-1" style="color: var(--text-dim);">۱۰ ثانیه، ×۲</div>
+                    </button>
+                    <button onclick="startQuiz('survival')" class="quiz-mode-card glass rounded-2xl p-5 text-center tilt-card">
+                        <i class="fa-solid fa-shield-halved text-3xl mb-2" style="color: var(--accent);"></i>
+                        <div class="font-black text-sm">بقا</div>
+                        <div class="text-xs mt-1" style="color: var(--text-dim);">تا جان داری</div>
+                    </button>
+                    <button onclick="startQuiz('practice')" class="quiz-mode-card glass rounded-2xl p-5 text-center tilt-card">
+                        <i class="fa-solid fa-graduation-cap text-3xl mb-2" style="color: var(--accent);"></i>
+                        <div class="font-black text-sm">تمرین</div>
+                        <div class="text-xs mt-1" style="color: var(--text-dim);">بدون تایمر</div>
+                    </button>
+                </div>
+                <div class="glass rounded-2xl p-5 mb-6">
+                    <h3 class="font-black text-sm mb-3"><i class="fa-solid fa-sliders ml-2" style="color: var(--accent);"></i> سطح سختی</h3>
+                    <div class="flex gap-2">
+                        <button onclick="setDifficulty('easy')" class="difficulty-btn sub-tab active" data-diff="easy">آسان</button>
+                        <button onclick="setDifficulty('medium')" class="difficulty-btn sub-tab" data-diff="medium">متوسط</button>
+                        <button onclick="setDifficulty('hard')" class="difficulty-btn sub-tab" data-diff="hard">سخت</button>
+                    </div>
+                </div>
+                <div class="glass-accent rounded-2xl p-5 mb-6 flex items-center justify-between flex-wrap gap-3">
+                    <div>
+                        <h3 class="font-black text-sm mb-1"><i class="fa-solid fa-calendar-day ml-2" style="color: var(--accent);"></i> چالش روزانه</h3>
+                        <p class="text-xs" style="color: var(--text-dim);">یک سؤال ویژه، امتیاز دوبرابر</p>
+                    </div>
+                    <button onclick="startDailyChallenge()" id="daily-btn" class="px-5 py-2.5 rounded-xl font-bold text-sm" style="background: linear-gradient(135deg, var(--accent), var(--accent-2)); color:#060914;">شروع چالش</button>
+                </div>
+            </div>
+            <div class="glass rounded-3xl p-5 md:p-8" id="game-container" style="display:none;">
+                <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
+                    <div class="flex items-center gap-3">
+                        <div id="lives-container" class="flex gap-1 text-xl"></div>
+                        <span style="color: var(--text-dim2);">|</span>
+                        <span class="text-sm" style="color: var(--text-dim);">سؤال <span id="q-counter" style="color: var(--accent); font-weight:900;">۱</span>/<span id="q-total">۱۵</span></span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm" style="color: var(--text-dim);"><i class="fa-solid fa-fire text-orange-400 ml-1"></i> <span id="combo-display" style="color: #fb923c; font-weight:900;">×۱</span></span>
+                        <span class="text-sm" style="color: var(--text-dim);">امتیاز: <span id="score-display" style="color: var(--accent); font-weight:900; font-size:18px;">۰</span></span>
+                    </div>
+                </div>
+                <div class="w-full h-2 rounded-full mb-4 overflow-hidden" style="background: var(--surface-3);">
+                    <div id="progress-bar" class="progress-bar h-full rounded-full" style="width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2));"></div>
+                </div>
+                <div class="flex items-center justify-center mb-4" id="timer-wrapper">
+                    <div class="relative w-20 h-20">
+                        <svg class="transform -rotate-90 w-20 h-20">
+                            <circle cx="40" cy="40" r="34" stroke="rgba(148,163,184,0.2)" stroke-width="6" fill="none"></circle>
+                            <circle id="timer-circle" cx="40" cy="40" r="34" stroke="var(--accent)" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="0" class="timer-ring"></circle>
+                        </svg>
+                        <div id="timer-text" class="absolute inset-0 flex items-center justify-center font-black text-lg" style="color: var(--accent);">۲۰</div>
+                    </div>
+                </div>
+                <div class="flex justify-center gap-2 mb-4" id="powerups">
+                    <button class="powerup-btn" id="pu-fifty" onclick="usePowerup('fifty')"><i class="fa-solid fa-scissors"></i> ۵۰/۵۰ <span id="cnt-fifty">۱</span></button>
+                    <button class="powerup-btn" id="pu-freeze" onclick="usePowerup('freeze')"><i class="fa-solid fa-snowflake"></i> فریز <span id="cnt-freeze">۱</span></button>
+                    <button class="powerup-btn" id="pu-skip" onclick="usePowerup('skip')"><i class="fa-solid fa-forward"></i> رد <span id="cnt-skip">۱</span></button>
+                </div>
+                <div id="question-box">
+                    <p id="question-text" class="text-base md:text-lg font-bold mb-6 leading-relaxed text-center"></p>
+                    <div id="options-container" class="space-y-3"></div>
+                </div>
+                <div id="feedback" class="hidden mt-6 p-4 rounded-2xl text-center font-bold text-sm"></div>
+                <button id="next-btn" onclick="nextQuestion()" class="hidden mt-6 w-full py-4 rounded-2xl font-black text-base md:text-lg" style="background: linear-gradient(135deg, var(--accent), var(--accent-2)); color:#060914;">
+                    سؤال بعدی <i class="fa-solid fa-arrow-left mr-2"></i>
+                </button>
+                <div id="result-box" class="hidden text-center py-6">
+                    <i class="fa-solid fa-crown text-6xl mb-4 block" style="color: var(--accent);" id="result-icon"></i>
+                    <h3 class="text-2xl md:text-3xl font-black mb-3" id="result-title"></h3>
+                    <p class="mb-6 max-w-md mx-auto text-sm" style="color: var(--text-dim);" id="result-desc"></p>
+                    <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-6">
+                        <div class="glass rounded-xl p-3"><div class="text-2xl font-black" style="color: var(--accent);" id="final-score">۰</div><div class="text-xs" style="color: var(--text-dim);">امتیاز</div></div>
+                        <div class="glass rounded-xl p-3"><div class="text-2xl font-black" style="color: #4ade80;" id="final-correct">۰</div><div class="text-xs" style="color: var(--text-dim);">درست</div></div>
+                        <div class="glass rounded-xl p-3"><div class="text-2xl font-black" style="color: #fb923c;" id="final-best-combo">×۱</div><div class="text-xs" style="color: var(--text-dim);">کمبو</div></div>
+                    </div>
+                    <p class="text-sm font-bold mb-4" style="color: var(--accent);" id="rank-text"></p>
+                    <div id="wrong-review" class="hidden text-right glass rounded-2xl p-4 mb-4 max-h-64 overflow-y-auto"></div>
+                    <div class="flex flex-wrap justify-center gap-2">
+                        <button onclick="restartGame()" class="px-6 py-3 rounded-2xl font-black" style="background: linear-gradient(135deg, var(--accent), var(--accent-2)); color:#060914;"><i class="fa-solid fa-rotate-right ml-2"></i> دوباره</button>
+                        <button onclick="shareScore()" class="px-6 py-3 rounded-2xl font-black glass"><i class="fa-solid fa-share-nodes ml-2"></i> اشتراک</button>
+                        <button onclick="backToQuizSelector()" class="px-6 py-3 rounded-2xl font-black glass"><i class="fa-solid fa-arrow-right ml-2"></i> حالت‌های دیگر</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="game-flashcards" style="display:none;">
+            <div class="text-center mb-4">
+                <span class="text-sm" style="color: var(--text-dim);">کارت <span id="fc-current" style="color: var(--accent); font-weight:900;">۱</span>/<span id="fc-total">۱۲</span></span>
+            </div>
+            <div class="flashcard mb-6" onclick="flipCard()" id="flashcard">
+                <div class="flashcard-inner">
+                    <div class="flashcard-front">
+                        <div>
+                            <div class="text-3xl font-black mb-2" style="color: var(--accent);" id="fc-front"></div>
+                            <div class="text-xs" style="color: var(--text-dim);">برای دیدن معنی، کلیک کن</div>
+                        </div>
+                    </div>
+                    <div class="flashcard-back">
+                        <div class="text-lg font-bold" id="fc-back"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-center gap-3">
+                <button onclick="prevCard()" class="px-6 py-3 rounded-2xl font-bold glass"><i class="fa-solid fa-arrow-right ml-1"></i> قبلی</button>
+                <button onclick="nextCard()" class="px-6 py-3 rounded-2xl font-bold glass">بعدی <i class="fa-solid fa-arrow-left mr-1"></i></button>
+            </div>
+        </div>
+        <div id="game-matching" style="display:none;">
+            <div class="text-center mb-4">
+                <p class="text-sm" style="color: var(--text-dim);">کلمه را به معنی وصل کن</p>
+                <p class="text-sm mt-1">زمان: <span id="match-timer" style="color: var(--accent); font-weight:900;">۰</span> ثانیه</p>
+            </div>
+            <div class="grid grid-cols-2 gap-3 mb-6">
+                <div class="space-y-2" id="match-words"></div>
+                <div class="space-y-2" id="match-meanings"></div>
+            </div>
+            <div class="text-center">
+                <button onclick="startMatching()" class="px-6 py-3 rounded-2xl font-bold" style="background: linear-gradient(135deg, var(--accent), var(--accent-2)); color:#060914;"><i class="fa-solid fa-rotate-right ml-2"></i> بازی جدید</button>
+            </div>
+        </div>
+        <div id="game-twoplayer" style="display:none;">
+            <div id="tp-selector">
+                <div class="glass rounded-2xl p-6 text-center">
+                    <h3 class="text-xl font-black mb-4">حالت دو نفره</h3>
+                    <p class="text-sm mb-6" style="color: var(--text-dim);">هر کس ۵ امتیاز اول بگیرد، برنده است!</p>
+                    <div class="grid grid-cols-2 gap-3 mb-4">
+                        <div class="glass-accent rounded-xl p-4">
+                            <div class="text-xs mb-2" style="color: var(--text-dim);">نام بازیکن اول</div>
+                            <input type="text" id="tp-player1" value="بازیکن ۱" class="w-full px-3 py-2 rounded-lg text-center font-bold" style="background: var(--surface-3); color: var(--text); border: 1px solid var(--border);">
+                        </div>
+                        <div class="glass-accent rounded-xl p-4">
+                            <div class="text-xs mb-2" style="color: var(--text-dim);">نام بازیکن دوم</div>
+                            <input type="text" id="tp-player2" value="بازیکن ۲" class="w-full px-3 py-2 rounded-lg text-center font-bold" style="background: var(--surface-3); color: var(--text); border: 1px solid var(--border);">
+                        </div>
+                    </div>
+                    <button onclick="startTwoPlayer()" class="px-8 py-3 rounded-2xl font-black" style="background: linear-gradient(135deg, var(--accent), var(--accent-2)); color:#060914;">شروع نبرد!</button>
+                </div>
+            </div>
+            <div id="tp-game" style="display:none;">
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <div class="glass rounded-2xl p-4 text-center" id="tp-p1-score">
+                        <div class="text-xs" style="color: var(--text-dim);" id="tp-p1-name">بازیکن ۱</div>
+                        <div class="text-3xl font-black" style="color: var(--accent);" id="tp-p1-points">۰</div>
+                    </div>
+                    <div class="glass rounded-2xl p-4 text-center" id="tp-p2-score">
+                        <div class="text-xs" style="color: var(--text-dim);" id="tp-p2-name">بازیکن ۲</div>
+                        <div class="text-3xl font-black" style="color: var(--accent);" id="tp-p2-points">۰</div>
+                    </div>
+                </div>
+                <div class="glass rounded-2xl p-6">
+                    <div class="text-center mb-4">
+                        <span class="inline-block px-4 py-1.5 rounded-full text-sm font-bold" style="background: linear-gradient(135deg, var(--accent), var(--accent-2)); color:#060914;" id="tp-turn">نوبت: بازیکن ۱</span>
+                    </div>
+                    <p id="tp-question" class="text-lg font-bold mb-6 text-center"></p>
+                    <div id="tp-options" class="space-y-3"></div>
+                    <div id="tp-result" class="hidden mt-4 p-4 rounded-2xl text-center font-bold" style="background: var(--surface-3);"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- تب پیشرفت -->
+<section class="tab-content" id="tab-progress">
+    <div class="max-w-5xl mx-auto px-4 py-10 md:py-14">
+        <div class="text-center mb-8">
+            <div class="inline-block px-4 py-1.5 rounded-full glass-accent text-xs font-bold mb-3" style="color: var(--accent);">آمار و دستاوردها</div>
+            <h2 class="text-3xl md:text-5xl font-black mb-2"><i class="fa-solid fa-chart-line ml-2" style="color: var(--accent);"></i> <span class="gradient-text">پیشرفت تو</span></h2>
+        </div>
+        <div class="glass-accent rounded-2xl p-6 mb-4 text-center">
+            <div class="text-sm mb-2" style="color: var(--text-dim);">سطح فعلی</div>
+            <div class="text-5xl font-black mb-2" style="color: var(--accent);" id="level-display">۱</div>
+            <div class="text-lg font-bold mb-3" id="level-title">تازه‌کار</div>
+            <div class="w-full h-3 rounded-full overflow-hidden" style="background: var(--surface-3);">
+                <div id="xp-bar" class="h-full rounded-full transition-all" style="width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); box-shadow: 0 0 15px var(--accent);"></div>
+            </div>
+            <div class="text-xs mt-2" style="color: var(--text-dim);"><span id="xp-current">۰</span> / <span id="xp-needed">۱۰۰</span> XP</div>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6" id="progress-stats"></div>
+        <h3 class="text-xl font-black mb-4 mt-8"><i class="fa-solid fa-trophy ml-2" style="color: var(--accent);"></i> دستاوردها</h3>
+        <div class="grid md:grid-cols-2 gap-3 mb-6" id="achievements-list"></div>
+        <h3 class="text-xl font-black mb-4 mt-8"><i class="fa-solid fa-clock-rotate-left ml-2" style="color: var(--accent);"></i> تاریخچه</h3>
+        <div class="space-y-2" id="history-list"></div>
+        <div class="flex flex-wrap justify-center gap-3 mt-8 no-print">
+            <button onclick="showCertificate()" class="px-6 py-3 rounded-2xl font-black" style="background: linear-gradient(135deg, var(--accent), var(--accent-2)); color:#060914;"><i class="fa-solid fa-certificate ml-2"></i> گواهی پایان دوره</button>
+            <button onclick="printReport()" class="px-6 py-3 rounded-2xl font-black glass"><i class="fa-solid fa-print ml-2"></i> چاپ گزارش</button>
+            <button onclick="resetProgress()" class="px-6 py-3 rounded-2xl font-bold text-sm" style="background: rgba(239,68,68,0.15); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4);"><i class="fa-solid fa-trash ml-2"></i> پاک کردن</button>
+        </div>
+    </div>
+</section>
+
+<!-- تب تنظیمات -->
+<section class="tab-content" id="tab-settings">
+    <div class="max-w-3xl mx-auto px-4 py-10 md:py-14">
+        <div class="text-center mb-8">
+            <div class="inline-block px-4 py-1.5 rounded-full glass-accent text-xs font-bold mb-3" style="color: var(--accent);">شخصی‌سازی</div>
+            <h2 class="text-3xl md:text-5xl font-black mb-2"><i class="fa-solid fa-gear ml-2" style="color: var(--accent);"></i> <span class="gradient-text">تنظیمات</span></h2>
+        </div>
+        <div class="glass rounded-2xl p-6 mb-4">
+            <div class="flex items-center justify-between py-3">
+                <div><div class="font-bold">حالت روشن</div><div class="text-xs" style="color: var(--text-dim);">پس‌زمینهٔ روشن یا تاریک</div></div>
+                <div class="switch" id="switch-theme" onclick="toggleTheme()"></div>
+            </div>
+            <hr style="border-color: var(--border);">
+            <div class="flex items-center justify-between py-3">
+                <div><div class="font-bold">تم خودکار</div><div class="text-xs" style="color: var(--text-dim);">بر اساس ساعت روز</div></div>
+                <div class="switch" id="switch-auto-theme" onclick="toggleAutoTheme()"></div>
+            </div>
+            <hr style="border-color: var(--border);">
+            <div class="flex items-center justify-between py-3">
+                <div><div class="font-bold">صدا</div><div class="text-xs" style="color: var(--text-dim);">افکت‌های صوتی بازی</div></div>
+                <div class="switch on" id="switch-sound" onclick="toggleSound()"></div>
+            </div>
+            <hr style="border-color: var(--border);">
+            <div class="flex items-center justify-between py-3">
+                <div><div class="font-bold">خواندن صوتی</div><div class="text-xs" style="color: var(--text-dim);">پخش صوت شعر با TTS</div></div>
+                <div class="switch on" id="switch-tts" onclick="toggleTTS()"></div>
+            </div>
+            <hr style="border-color: var(--border);">
+            <div class="flex items-center justify-between py-3">
+                <div><div class="font-bold">لرزش (Haptic)</div><div class="text-xs" style="color: var(--text-dim);">لرزش گوشی روی پاسخ غلط</div></div>
+                <div class="switch on" id="switch-haptic" onclick="toggleHaptic()"></div>
+            </div>
+        </div>
+        <div class="glass rounded-2xl p-6 mb-4">
+            <h3 class="font-black mb-3">رنگ اصلی</h3>
+            <div class="flex gap-3 justify-center flex-wrap">
+                <div class="accent-dot active" style="background:#fbbf24;" data-accent="yellow" onclick="setAccent('yellow')"></div>
+                <div class="accent-dot" style="background:#3b82f6;" data-accent="blue" onclick="setAccent('blue')"></div>
+                <div class="accent-dot" style="background:#ec4899;" data-accent="pink" onclick="setAccent('pink')"></div>
+                <div class="accent-dot" style="background:#22c55e;" data-accent="green" onclick="setAccent('green')"></div>
+                <div class="accent-dot" style="background:#a855f7;" data-accent="purple" onclick="setAccent('purple')"></div>
+                <div class="accent-dot" style="background:#ef4444;" data-accent="red" onclick="setAccent('red')"></div>
+            </div>
+        </div>
+        <div class="glass rounded-2xl p-6 mb-4">
+            <h3 class="font-black mb-3">ضبط صدا</h3>
+            <p class="text-xs mb-3" style="color: var(--text-dim);">صدای خود را ضبط کن و پخش کن</p>
+            <div class="flex gap-2 flex-wrap">
+                <button onclick="startRecording()" id="rec-start" class="px-4 py-2 rounded-xl font-bold text-sm" style="background: linear-gradient(135deg, var(--accent), var(--accent-2)); color:#060914;"><i class="fa-solid fa-microphone ml-2"></i> شروع ضبط</button>
+                <button onclick="stopRecording()" id="rec-stop" class="px-4 py-2 rounded-xl font-bold text-sm glass" disabled><i class="fa-solid fa-stop ml-2"></i> توقف</button>
+                <button onclick="playRecording()" id="rec-play" class="px-4 py-2 rounded-xl font-bold text-sm glass" disabled><i class="fa-solid fa-play ml-2"></i> پخش</button>
+            </div>
+        </div>
+        <div class="glass rounded-2xl p-6">
+            <h3 class="font-black mb-3">ابزارها</h3>
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="toggleFullscreen()" class="p-4 rounded-xl font-bold text-sm" style="background: var(--surface-3);"><i class="fa-solid fa-expand ml-2" style="color: var(--accent);"></i> تمام‌صفحه</button>
+                <button onclick="window.print()" class="p-4 rounded-xl font-bold text-sm" style="background: var(--surface-3);"><i class="fa-solid fa-print ml-2" style="color: var(--accent);"></i> چاپ</button>
+                <button onclick="shareSite()" class="p-4 rounded-xl font-bold text-sm" style="background: var(--surface-3);"><i class="fa-solid fa-share-nodes ml-2" style="color: var(--accent);"></i> اشتراک‌گذاری</button>
+                <button onclick="clearAll()" class="p-4 rounded-xl font-bold text-sm" style="background: rgba(239,68,68,0.15); color: #fca5a5;"><i class="fa-solid fa-trash ml-2"></i> پاک‌سازی کامل</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- تب درباره - کامل با آرتین و آقای حافظی -->
+<section class="tab-content" id="tab-about">
+    <div class="max-w-5xl mx-auto px-4 py-10 md:py-14">
+        <div class="text-center mb-8">
+            <div class="inline-block px-4 py-1.5 rounded-full glass-accent text-xs font-bold mb-3" style="color: var(--accent);">پشت صحنه</div>
+            <h2 class="text-3xl md:text-5xl font-black mb-2"><i class="fa-solid fa-user-astronaut ml-2" style="color: var(--accent);"></i> <span class="gradient-text">درباره سازنده</span></h2>
+        </div>
+        <div class="about-glow rounded-3xl p-6 md:p-10 mb-6">
+            <div class="grid md:grid-cols-3 gap-6 items-center">
+                <div class="flex justify-center">
+                    <div class="avatar-ring" id="avatar-ring">
+                        <div class="w-36 h-36 md:w-44 md:h-44 rounded-full flex items-center justify-center text-5xl md:text-6xl font-black" style="background: linear-gradient(135deg, var(--accent), var(--accent-2)); color:#060914;">آ</div>
+                    </div>
+                </div>
+                <div class="md:col-span-2 text-center md:text-right">
+                    <div class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-3" style="background: rgba(var(--accent-rgb),0.2); color: var(--accent);"><i class="fa-solid fa-code ml-1"></i> طراح و توسعه‌دهنده</div>
+                    <h3 class="text-2xl md:text-4xl font-black mb-2">آرتین سعیدپور</h3>
+                    <p class="font-bold mb-4 text-sm md:text-base" style="color: var(--accent);">دانش‌آموز پایه نهم | کلاس استعدادهای درخشان</p>
+                    <div class="flex flex-wrap justify-center md:justify-start gap-2 mb-4">
+                        <span class="px-3 py-1.5 rounded-lg text-xs" style="background: var(--surface-2); border: 1px solid var(--border);"><i class="fa-solid fa-graduation-cap ml-1" style="color: var(--accent);"></i> پایه نهم</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs" style="background: var(--surface-2); border: 1px solid var(--border);"><i class="fa-solid fa-star ml-1" style="color: var(--accent);"></i> استعدادهای درخشان</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs" style="background: var(--surface-2); border: 1px solid var(--border);"><i class="fa-solid fa-heart ml-1 text-red-400"></i> عاشق فناوری</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs" style="background: var(--surface-2); border: 1px solid var(--border);"><i class="fa-solid fa-book-open ml-1 text-blue-400"></i> دوستدار ادبیات</span>
+                    </div>
+                    <p class="leading-relaxed text-sm md:text-base" style="color: var(--text-dim);">آرتین سعیدپور، دانش‌آموز پایه نهم کلاس استعدادهای درخشان، طراح و توسعه‌دهنده این سایت آموزشی است. او که از کودکی به دنیای فناوری، بازی‌سازی و ادبیات فارسی علاقه داشت، تصمیم گرفت تجربه‌ای متفاوت و جذاب برای یادگیری درس دهم فارسی نهم خلق کند؛ تجربه‌ای که در آن دانش‌آموزان به‌جای خواندن خشک و خسته‌کننده، در یک بازی حماسی غرق می‌شوند و مفاهیم درس را عمیقاً در ذهن می‌سپارند.</p>
+                </div>
+            </div>
+            <div class="mt-8 pt-8" style="border-top: 1px solid var(--border);">
+                <h4 class="font-black text-lg mb-3" style="color: var(--accent);"><i class="fa-solid fa-lightbulb ml-2"></i> داستان این پروژه</h4>
+                <p class="leading-relaxed text-sm md:text-base" style="color: var(--text-dim);">ایده ساخت این سایت از دل یک علاقهٔ شخصی شکل گرفت: چرا یادگیری باید همیشه جدی و خشک باشد؟ آرتین با الهام از روحیه حماسی شعر «آرشی دیگر» و باور به اینکه هر دانش‌آموزی می‌تواند قهرمان باشد، به دست به کد شد و این تجربه تعاملی را از صفر تا صد طراحی و پیاده‌سازی کرد. از گرافیک و انیمیشن‌ها تا منطق بازی و محتوای آموزشی، همه‌چیز را خودش با علاقه و وسواس شکل داد. این پروژه نشان می‌دهد وقتی دانش‌آموزان به‌جای مصرف‌کننده، تولیدکننده باشند، چه چیزهای شگفت‌انگیزی می‌توانند بسازند.</p>
+            </div>
+        </div>
+        <div class="glass-accent rounded-3xl p-6 md:p-10" id="teacher-card">
+            <div class="text-center">
+                <i class="fa-solid fa-chalkboard-user text-4xl md:text-5xl mb-4" style="color: var(--accent);"></i>
+                <h4 class="text-xl md:text-2xl font-black mb-2">با تقدیم احترام به</h4>
+                <p class="text-2xl md:text-4xl font-black mb-3 gradient-text">استاد محترم، جناب آقای حافظی</p>
+                <p class="leading-relaxed max-w-2xl mx-auto text-sm md:text-base" style="color: var(--text-dim);">دبیر فرهیخته و دلسوز ادبیات فارسی، که با تشویق‌ها، راهنمایی‌ها و باور به توانمندی دانش‌آموزان، مسیر عشق به ادبیات و یادگیری عمیق را هموار کرد. وجود معلمانی چون ایشان، چراغ راه نسل آینده است.</p>
+                <div class="mt-5 inline-block px-6 py-3 rounded-2xl font-bold text-xs md:text-sm" style="background: rgba(var(--accent-rgb),0.1); border: 1px solid rgba(var(--accent-rgb),0.3); color: var(--accent);"><i class="fa-solid fa-heart ml-2"></i> سپاس از شما، ای معلم</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="py-8 text-center mt-8 no-print" style="border-top: 1px solid var(--border);">
+    <div class="max-w-4xl mx-auto px-4">
+        <i class="fa-solid fa-bow-arrow text-2xl mb-3 block" style="color: var(--accent); filter: drop-shadow(0 0 8px var(--accent));"></i>
+        <p class="font-black text-lg mb-1 gradient-text">آرشی دیگر</p>
+        <p class="text-xs mb-3" style="color: var(--text-dim2);">سایتی آموزشی برای درس دهم فارسی نهم</p>
+        <div class="flex justify-center flex-wrap gap-3 text-xs" style="color: var(--text-dim2);">
+            <span><i class="fa-solid fa-user ml-1" style="color: var(--accent);"></i> آرتین سعیدپور</span>
+            <span class="hidden sm:inline">|</span>
+            <span><i class="fa-solid fa-chalkboard-user ml-1" style="color: var(--accent);"></i> با راهنمایی آقای حافظی</span>
+        </div>
+        <p class="text-xs mt-3" style="color: var(--text-dim2);">© ۱۴۰۵ | ساخته‌شده با <i class="fa-solid fa-heart text-red-500"></i> و کد</p>
+    </div>
+</footer>
+</div>
+
+<script>
+// ==================== ابزار ====================
+function toPersian(n) { return n.toString().replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]); }
+function shuffle(arr) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const DB = {
+    get(k, d) { try { const v = localStorage.getItem('arash_' + k); return v ? JSON.parse(v) : d; } catch(e) { return d; } },
+    set(k, v) { try { localStorage.setItem('arash_' + k, JSON.stringify(v)); } catch(e) {} },
+    del(k) { try { localStorage.removeItem('arash_' + k); } catch(e) {} }
+};
+
+// GSAP register
+if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+}
+
+// ==================== نوار پیشرفت اسکرول ====================
+window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    document.getElementById('scroll-progress').style.width = pct + '%';
+});
+
+// ==================== ذرات پس‌زمینه پری‌لودر ====================
+(function() {
+    const container = document.getElementById('pre-particles');
+    for (let i = 0; i < 40; i++) {
+        const p = document.createElement('div');
+        p.className = 'pre-p';
+        const size = Math.random() * 3 + 1;
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.top = Math.random() * 100 + '%';
+        container.appendChild(p);
+    }
+})();
+
+// ==================== پری‌لودر با GSAP ====================
+if (typeof gsap !== 'undefined') {
+    gsap.set(['#pre-title', '#pre-subtitle', '.pre-bar-wrap', '#pre-percent', '#pre-bow'], { opacity: 0 });
+    gsap.set('#pre-core', { scale: 0 });
+    gsap.set('.pre-ring', { scale: 0, opacity: 0 });
+
+    const preTl = gsap.timeline({ defaults: { ease: 'power3.out' }});
+
+    preTl
+        .to('.pre-p', { opacity: 1, duration: 0.5, stagger: 0.02 }, 0)
+        .to('#pre-core', { scale: 1, duration: 0.6, ease: 'back.out(2)' }, 0)
+        .to('.pre-ring', { scale: 1, opacity: 1, duration: 0.6, stagger: 0.08 }, 0.4)
+        .to('#pre-bow', { opacity: 1, scale: 1, rotation: 360, duration: 1, ease: 'back.out(2)' }, 0.7)
+        .to('#pre-bow', { rotation: 0, duration: 0.5, ease: 'power2.out' }, 1.7)
+        .to('#pre-title', { opacity: 1, duration: 0.6 }, 1.4)
+        .to('#pre-subtitle', { opacity: 1, duration: 0.5 }, 1.8)
+        .to(['.pre-bar-wrap', '#pre-percent'], { opacity: 1, duration: 0.4 }, 2.1)
+        .to('#pre-bar', {
+            width: '100%', duration: 1.6, ease: 'power2.inOut',
+            onUpdate: function() {
+                const p = this.progress() * 100;
+                document.getElementById('pre-percent').textContent = toPersian(Math.round(p)) + '٪';
+            }
+        }, 2.3)
+        .to('#pre-flash', { opacity: 1, duration: 0.15, ease: 'power2.in' }, 4)
+        .to('#preloader', { opacity: 0, scale: 1.15, duration: 0.6, ease: 'power3.in' }, 4)
+        .to('#pre-flash', { opacity: 0, duration: 0.6, ease: 'power2.out' }, 4.15)
+        .call(() => {
+            const pre = document.getElementById('preloader');
+            if (pre) pre.remove();
+            animateHomeEntrance();
+        }, null, 4.5);
+}
+
+// ==================== انیمیشن ورود خانه ====================
+function animateHomeEntrance() {
+    if (typeof gsap === 'undefined') return;
+    const tl = gsap.timeline({ defaults: { ease: 'power3.out' }});
+    tl.fromTo('.hero-icon', { scale: 0, rotation: -180, y: -80 }, { scale: 1, rotation: 0, y: 0, duration: 1.2, ease: 'back.out(2)' }, 0);
+    tl.fromTo('.hero-subtitle', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6 }, 0.8);
+    tl.fromTo('.hero-buttons > button', { opacity: 0, y: 50, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, stagger: 0.2, ease: 'back.out(1.7)' }, 1);
+    tl.fromTo('#home-stats > div', { opacity: 0, y: 60, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, stagger: 0.12, ease: 'back.out(1.5)' }, 1.4);
+
+    // تایپ عنوان
+    const el = document.getElementById('typed-title');
+    if (el) {
+        const text = 'آرشی دیگر';
+        el.innerHTML = '';
+        text.split('').forEach(ch => {
+            const span = document.createElement('span');
+            span.textContent = ch;
+            span.style.display = 'inline-block';
+            span.style.opacity = '0';
+            el.appendChild(span);
+        });
+        gsap.to('#typed-title span', {
+            opacity: 1, y: 0, duration: 0.4, stagger: 0.1, ease: 'back.out(2)', delay: 0.4
+        });
+        gsap.fromTo('#typed-title span', { y: 40 }, { y: 0, duration: 0.5, stagger: 0.1, ease: 'back.out(2)', delay: 0.4 });
+    }
+}
+
+// ==================== تنظیمات ====================
+const settings = {
+    theme: DB.get('theme', 'dark'), autoTheme: DB.get('autoTheme', false),
+    accent: DB.get('accent', 'yellow'), sound: DB.get('sound', true),
+    tts: DB.get('tts', true), haptic: DB.get('haptic', true)
+};
+function applyTheme() {
+    if (settings.theme === 'light') document.body.classList.add('light');
+    else document.body.classList.remove('light');
+    document.body.dataset.accent = settings.accent;
+    const sw = id => document.getElementById(id);
+    if (sw('switch-theme')) sw('switch-theme').classList.toggle('on', settings.theme === 'light');
+    if (sw('switch-auto-theme')) sw('switch-auto-theme').classList.toggle('on', settings.autoTheme);
+    if (sw('switch-sound')) sw('switch-sound').classList.toggle('on', settings.sound);
+    if (sw('switch-tts')) sw('switch-tts').classList.toggle('on', settings.tts);
+    if (sw('switch-haptic')) sw('switch-haptic').classList.toggle('on', settings.haptic);
+    document.querySelectorAll('.accent-dot').forEach(d => d.classList.toggle('active', d.dataset.accent === settings.accent));
+}
+function toggleTheme() { settings.theme = settings.theme === 'dark' ? 'light' : 'dark'; DB.set('theme', settings.theme); applyTheme(); }
+function toggleAutoTheme() { settings.autoTheme = !settings.autoTheme; DB.set('autoTheme', settings.autoTheme); applyTheme(); if (settings.autoTheme) applyAutoTheme(); }
+function toggleSound() { settings.sound = !settings.sound; DB.set('sound', settings.sound); applyTheme(); }
+function toggleTTS() { settings.tts = !settings.tts; DB.set('tts', settings.tts); applyTheme(); }
+function toggleHaptic() { settings.haptic = !settings.haptic; DB.set('haptic', settings.haptic); applyTheme(); }
+function setAccent(a) { settings.accent = a; DB.set('accent', a); applyTheme(); }
+function applyAutoTheme() { const hour = new Date().getHours(); settings.theme = (hour >= 19 || hour < 6) ? 'dark' : 'light'; DB.set('theme', settings.theme); applyTheme(); }
+function vibrate(pattern = [50]) { if (settings.haptic && navigator.vibrate) navigator.vibrate(pattern); }
+
+// ==================== پیشرفت ====================
+const state = {
+    xp: DB.get('xp', 0), gamesPlayed: DB.get('gamesPlayed', 0), totalCorrect: DB.get('totalCorrect', 0),
+    totalAnswered: DB.get('totalAnswered', 0), bestCombo: DB.get('bestCombo', 0), bestScore: DB.get('bestScore', 0),
+    achievements: DB.get('achievements', []), history: DB.get('history', []),
+    dailyDate: DB.get('dailyDate', ''), dailyDone: DB.get('dailyDone', false),
+    studentName: DB.get('studentName', '')
+};
+function saveState() {
+    DB.set('xp', state.xp); DB.set('gamesPlayed', state.gamesPlayed); DB.set('totalCorrect', state.totalCorrect);
+    DB.set('totalAnswered', state.totalAnswered); DB.set('bestCombo', state.bestCombo); DB.set('bestScore', state.bestScore);
+    DB.set('achievements', state.achievements); DB.set('history', state.history);
+    DB.set('dailyDate', state.dailyDate); DB.set('dailyDone', state.dailyDone); DB.set('studentName', state.studentName);
+}
+const LEVEL_TITLES = ['تازه‌کار', 'کوشا', 'رزمنده', 'دلاور', 'قهرمان', 'پهلوان', 'آرشِ تیرانداز', 'افسانه'];
+function getLevel(xp) {
+    const perLevel = 100;
+    const lvl = Math.floor(xp / perLevel) + 1;
+    return { level: lvl, title: LEVEL_TITLES[Math.min(lvl - 1, LEVEL_TITLES.length - 1)], current: xp % perLevel, needed: perLevel };
+}
+const ACHIEVEMENTS = [
+    { id: 'first_game', icon: 'fa-play', title: 'اولین قدم', desc: 'اولین بازی را کامل کن', check: () => state.gamesPlayed >= 1 },
+    { id: 'ten_games', icon: 'fa-rocket', title: 'ده بازی', desc: '۱۰ بازی کامل کن', check: () => state.gamesPlayed >= 10 },
+    { id: 'combo_5', icon: 'fa-fire', title: 'آتشین', desc: 'کمبوی ۵ بساز', check: () => state.bestCombo >= 5 },
+    { id: 'combo_10', icon: 'fa-fire-flame-curved', title: 'شعله‌ور', desc: 'کمبوی 10 بساز', check: () => state.bestCombo >= 10 },
+    { id: 'score_200', icon: 'fa-medal', title: 'امتیاز ۲۰۰', desc: 'در یک بازی ۲۰۰ امتیاز بگیر', check: () => state.bestScore >= 200 },
+    { id: 'score_400', icon: 'fa-trophy', title: 'امتیاز ۴۰۰', desc: 'در یک بازی ۴۰۰ امتیاز بگیر', check: () => state.bestScore >= 400 },
+    { id: 'perfect', icon: 'fa-star', title: 'بی‌نقص', desc: 'بدون اشتباه بازی را تمام کن', check: () => state.history.some(h => h.accuracy === 100 && h.total > 0) },
+    { id: 'accuracy_80', icon: 'fa-bullseye', title: 'دقیق', desc: 'دقت کلی ۸۰٪', check: () => state.totalAnswered > 10 && (state.totalCorrect / state.totalAnswered) >= 0.8 },
+    { id: 'level_5', icon: 'fa-arrow-up', title: 'سطح ۵', desc: 'به سطح ۵ برس', check: () => getLevel(state.xp).level >= 5 },
+    { id: 'daily', icon: 'fa-calendar-check', title: 'چالش‌کار', desc: 'چالش روزانه را کامل کن', check: () => state.dailyDone === true },
+    { id: 'all_rhetoric', icon: 'fa-feather', title: 'استاد آرایه', desc: 'در حالت معمولی ۱۰۰ امتیاز بگیر', check: () => state.history.some(h => h.mode === 'normal' && h.score >= 100) },
+    { id: 'survivor', icon: 'fa-shield-halved', title: 'بقا', desc: 'حالت بقا را امتحان کن', check: () => state.history.some(h => h.mode === 'survival') }
+];
+function checkAchievements() {
+    let newOnes = [];
+    ACHIEVEMENTS.forEach(a => { if (!state.achievements.includes(a.id) && a.check()) { state.achievements.push(a.id); newOnes.push(a); } });
+    if (newOnes.length > 0) { saveState(); renderAchievements(); newOnes.forEach(a => showToast('🏆 دستاورد: ' + a.title, 'accent')); }
+}
+function showToast(msg, type = 'accent') {
+    const div = document.createElement('div');
+    div.style.cssText = 'position:fixed; bottom:90px; left:50%; transform:translateX(-50%); z-index:10001; padding:14px 24px; border-radius:14px; font-weight:700; font-size:14px; max-width:90%; box-shadow:0 10px 40px rgba(0,0,0,0.4);';
+    if (type === 'accent') { div.style.background = 'linear-gradient(135deg, var(--accent), var(--accent-2))'; div.style.color = '#060914'; }
+    else if (type === 'danger') { div.style.background = 'rgba(239,68,68,0.9)'; div.style.color = '#fff'; }
+    else if (type === 'success') { div.style.background = 'rgba(34,197,94,0.9)'; div.style.color = '#fff'; }
+    div.textContent = msg;
+    document.body.appendChild(div);
+    if (typeof gsap !== 'undefined') {
+        gsap.fromTo(div, { y: 100, opacity: 0, scale: 0.8 }, { y: 0, opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(2)' });
+    }
+    setTimeout(() => div.style.transition = 'opacity 0.4s', 2200);
+    setTimeout(() => { div.style.opacity = '0'; setTimeout(() => div.remove(), 400); }, 2700);
+}
+
+// ==================== نشانگر ====================
+const cursorDot = document.getElementById('cursor-dot');
+const cursorRing = document.getElementById('cursor-ring');
+let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+document.addEventListener('mousemove', e => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    if (cursorDot) { cursorDot.style.left = mouseX + 'px'; cursorDot.style.top = mouseY + 'px'; }
+});
+document.addEventListener('mouseover', e => {
+    if (e.target.closest('.option-btn, .powerup-btn')) document.body.classList.add('cursor-bow');
+    if (e.target.closest('a, button, .sub-tab, .nav-tab, .tilt-card, .match-item, .flashcard, .switch, .accent-dot, .mobile-nav-btn')) document.body.classList.add('cursor-hover');
+});
+document.addEventListener('mouseout', e => {
+    if (e.target.closest('.option-btn, .powerup-btn')) document.body.classList.remove('cursor-bow');
+    if (e.target.closest('a, button, .sub-tab, .nav-tab, .tilt-card, .match-item, .flashcard, .switch, .accent-dot, .mobile-nav-btn')) document.body.classList.remove('cursor-hover');
+});
+function animateCursor() {
+    ringX += (mouseX - ringX) * 0.2; ringY += (mouseY - ringY) * 0.2;
+    if (cursorRing) { cursorRing.style.left = ringX + 'px'; cursorRing.style.top = ringY + 'px'; }
+    requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+// ==================== GSAP: ripple روی دکمه‌ها ====================
+document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.option-btn, .powerup-btn, button, .sub-tab, .nav-tab, .mobile-nav-btn');
+    if (!btn || typeof gsap === 'undefined') return;
+    const rect = btn.getBoundingClientRect();
+    const x = e.clientX - rect.left, y = e.clientY - rect.top;
+    const ripple = document.createElement('span');
+    ripple.style.cssText = `position:absolute; left:${x}px; top:${y}px; width:0; height:0; background:radial-gradient(circle, rgba(var(--accent-rgb),0.65), transparent 70%); border-radius:50%; transform:translate(-50%,-50%); pointer-events:none; z-index:2;`;
+    if (getComputedStyle(btn).position === 'static') btn.style.position = 'relative';
+    btn.style.overflow = 'hidden';
+    btn.appendChild(ripple);
+    const size = Math.max(rect.width, rect.height) * 2.5;
+    gsap.to(ripple, { width: size, height: size, opacity: 0, duration: 0.7, ease: 'power2.out', onComplete: () => ripple.remove() });
+});
+
+// ==================== GSAP: فشار دکمه ====================
+document.addEventListener('click', (e) => {
+    const btn = e.target.closest('button, .option-btn, .nav-tab, .sub-tab, .mobile-nav-btn, .powerup-btn');
+    if (!btn || typeof gsap === 'undefined') return;
+    gsap.fromTo(btn, { scale: 1 }, { scale: 0.95, duration: 0.12, yoyo: true, repeat: 1, ease: 'power2.inOut', clearProps: 'scale' });
+});
+
+// ==================== GSAP: پرش آیکون‌ها روی هاور ====================
+document.addEventListener('mouseover', (e) => {
+    const icon = e.target.closest('.fa-solid, .fa-brands, .fa-regular');
+    if (!icon || typeof gsap === 'undefined') return;
+    const parent = icon.closest('button, a, .tilt-card, .sub-tab, .nav-tab');
+    if (!parent) return;
+    gsap.fromTo(icon, { scale: 1 }, { scale: 1.25, duration: 0.15, yoyo: true, repeat: 1, ease: 'power2.out', clearProps: 'scale' });
+});
+
+// ==================== پس‌زمینه ====================
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [], stars = [], shootingStars = [];
+function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+resizeCanvas();
+window.addEventListener('resize', () => { resizeCanvas(); initParticles(); });
+class Particle {
+    constructor() { this.x = Math.random() * canvas.width; this.y = Math.random() * canvas.height; this.size = Math.random() * 2.5 + 0.5; this.speedX = (Math.random() - 0.5) * 0.5; this.speedY = (Math.random() - 0.5) * 0.5; this.opacity = Math.random() * 0.5 + 0.2; }
+    update() { this.x += this.speedX; this.y += this.speedY; if (this.x > canvas.width) this.x = 0; if (this.x < 0) this.x = canvas.width; if (this.y > canvas.height) this.y = 0; if (this.y < 0) this.y = canvas.height; }
+    draw() { ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); const accent = getComputedStyle(document.body).getPropertyValue('--accent-rgb').trim() || '251,191,36'; ctx.fillStyle = `rgba(${accent}, ${this.opacity})`; ctx.fill(); }
+}
+class Star {
+    constructor() { this.x = Math.random() * canvas.width; this.y = Math.random() * canvas.height; this.size = Math.random() * 1.2 + 0.2; this.opacity = Math.random() * 0.5 + 0.1; this.twinkleSpeed = Math.random() * 0.02 + 0.005; this.twinklePhase = Math.random() * Math.PI * 2; this.currentOpacity = this.opacity; }
+    update() { this.twinklePhase += this.twinkleSpeed; this.currentOpacity = this.opacity * (0.5 + 0.5 * Math.sin(this.twinklePhase)); }
+    draw() { ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fillStyle = `rgba(255,255,255, ${this.currentOpacity})`; ctx.fill(); }
+}
+class ShootingStar {
+    constructor() { this.reset(); }
+    reset() { this.x = Math.random() * canvas.width; this.y = Math.random() * canvas.height * 0.5; this.length = Math.random() * 80 + 40; this.speed = Math.random() * 8 + 5; this.angle = Math.PI / 4; this.life = 0; this.maxLife = 60; this.opacity = 0; }
+    update() { this.x += Math.cos(this.angle) * this.speed; this.y += Math.sin(this.angle) * this.speed; this.life++; this.opacity = this.life < this.maxLife / 2 ? this.life / (this.maxLife / 2) : (this.maxLife - this.life) / (this.maxLife / 2); if (this.life >= this.maxLife) { this.reset(); this.opacity = 0; } }
+    draw() {
+        ctx.beginPath();
+        const accent = getComputedStyle(document.body).getPropertyValue('--accent-rgb').trim() || '251,191,36';
+        const gradient = ctx.createLinearGradient(this.x, this.y, this.x - Math.cos(this.angle) * this.length, this.y - Math.sin(this.angle) * this.length);
+        gradient.addColorStop(0, `rgba(${accent}, ${this.opacity})`); gradient.addColorStop(1, `rgba(${accent}, 0)`);
+        ctx.strokeStyle = gradient; ctx.lineWidth = 2; ctx.lineCap = 'round';
+        ctx.moveTo(this.x, this.y); ctx.lineTo(this.x - Math.cos(this.angle) * this.length, this.y - Math.sin(this.angle) * this.length); ctx.stroke();
+    }
+}
+function initParticles() {
+    particles = []; stars = []; shootingStars = [];
+    const pCount = Math.min(60, Math.floor(canvas.width * canvas.height / 20000));
+    const sCount = Math.min(100, Math.floor(canvas.width * canvas.height / 10000));
+    for (let i = 0; i < pCount; i++) particles.push(new Particle());
+    for (let i = 0; i < sCount; i++) stars.push(new Star());
+    for (let i = 0; i < 2; i++) shootingStars.push(new ShootingStar());
+}
+initParticles();
+let shootingTimer = 0;
+function animateBg() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    stars.forEach(s => { s.update(); s.draw(); });
+    shootingTimer++;
+    if (shootingTimer > 200 && Math.random() < 0.02) { shootingStars.push(new ShootingStar()); shootingTimer = 0; if (shootingStars.length > 5) shootingStars.shift(); }
+    shootingStars.forEach(s => { s.update(); s.draw(); });
+    const accent = getComputedStyle(document.body).getPropertyValue('--accent-rgb').trim() || '251,191,36';
+    for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x, dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 130) { ctx.beginPath(); ctx.strokeStyle = `rgba(${accent}, ${0.12 * (1 - dist / 130)})`; ctx.lineWidth = 0.5; ctx.moveTo(particles[i].x, particles[i].y); ctx.lineTo(particles[j].x, particles[j].y); ctx.stroke(); }
+        }
+    }
+    particles.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(animateBg);
+}
+animateBg();
+
+// ==================== GSAP: پارالاکس موس روی عنوان خانه ====================
+document.addEventListener('mousemove', (e) => {
+    if (typeof gsap === 'undefined' || currentTab !== 'home') return;
+    const title = document.getElementById('typed-title');
+    if (!title) return;
+    const x = (e.clientX / window.innerWidth - 0.5) * 20;
+    const y = (e.clientY / window.innerHeight - 0.5) * 20;
+    gsap.to(title, { x, y, duration: 0.8, ease: 'power2.out' });
+});
+
+// ==================== صدا ====================
+let audioCtx;
+function initAudio() { if (!audioCtx) { try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {} } }
+function playTone(freq, duration, type = 'sine', volume = 0.1) {
+    if (!settings.sound) return;
+    try { initAudio(); if (!audioCtx) return; const osc = audioCtx.createOscillator(), gain = audioCtx.createGain(); osc.type = type; osc.frequency.value = freq; gain.gain.setValueAtTime(volume, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration); osc.connect(gain); gain.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + duration); } catch(e) {}
+}
+function playCorrect() { playTone(523.25, 0.1, 'sine', 0.15); setTimeout(() => playTone(659.25, 0.1), 80); setTimeout(() => playTone(783.99, 0.2), 160); }
+function playWrong() { playTone(300, 0.15, 'sawtooth', 0.1); setTimeout(() => playTone(200, 0.25, 'sawtooth', 0.1), 100); }
+function playTick() { playTone(800, 0.05, 'square', 0.05); }
+function playCombo() { playTone(880, 0.08, 'sine', 0.12); setTimeout(() => playTone(1174.66, 0.15), 60); }
+function playWin() { playTone(660, 0.3); setTimeout(() => playTone(880, 0.5), 200); }
+
+// ==================== TTS ====================
+function speak(text) { if (!settings.tts || !window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'fa-IR'; u.rate = 0.85; speechSynthesis.speak(u); }
+function speakLesson() { speak('جنگ، جنگی نابرابر بود. جنگ، جنگی فوق‌باور بود. کیسه‌های خاکی و خونی، خط مرزی را جدا می‌کرد.'); showToast('🔊 پخش صوتی آغاز شد'); }
+
+// ==================== GSAP: تیر ====================
+function shootArrow() {
+    if (typeof gsap === 'undefined') return;
+    const arrow = document.createElement('i');
+    arrow.className = 'fa-solid fa-bow-arrow';
+    arrow.style.cssText = `position:fixed; bottom:-80px; left:50%; font-size:90px; color:var(--accent); z-index:9998; pointer-events:none; filter:drop-shadow(0 0 40px var(--accent)); transform:translateX(-50%) rotate(-45deg); opacity:0;`;
+    document.body.appendChild(arrow);
+    gsap.timeline()
+        .to(arrow, { opacity: 1, duration: 0.15 })
+        .to(arrow, { y: -window.innerHeight - 150, duration: 0.9, ease: 'power2.in' }, 0.15)
+        .to(arrow, { rotation: 0, duration: 0.3, ease: 'power2.out' }, 0.15)
+        .to(arrow, { scale: 1.4, opacity: 0, duration: 0.3 }, 0.7)
+        .call(() => arrow.remove());
+    const wave = document.createElement('div');
+    wave.style.cssText = `position:fixed; top:45%; left:50%; width:20px; height:20px; border:3px solid var(--accent); border-radius:50%; transform:translate(-50%,-50%); pointer-events:none; z-index:9997; box-shadow:0 0 30px var(--accent);`;
+    document.body.appendChild(wave);
+    gsap.to(wave, { width: 300, height: 300, opacity: 0, borderWidth: 0, duration: 0.8, ease: 'power2.out', onComplete: () => wave.remove() });
+}
+
+// ==================== کانفتی ====================
+function fireConfetti(intensity = 'normal') {
+    if (typeof confetti !== 'function') return;
+    const accent = getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#fbbf24';
+    const colors = [accent, '#ffffff', '#22c55e', '#3b82f6', '#ec4899'];
+    const counts = intensity === 'mega' ? 250 : intensity === 'big' ? 150 : 100;
+    confetti({ particleCount: counts, spread: 100, origin: { y: 0.5 }, colors, disableForReducedMotion: true, scalar: 1.2 });
+    setTimeout(() => confetti({ particleCount: counts * 0.5, angle: 60, spread: 70, origin: { x: 0 }, colors }), 150);
+    setTimeout(() => confetti({ particleCount: counts * 0.5, angle: 120, spread: 70, origin: { x: 1 }, colors }), 250);
+    setTimeout(() => confetti({ particleCount: counts * 0.3, spread: 120, origin: { y: 0.6 }, colors, scalar: 0.8 }), 500);
+}
+
+// ==================== تب‌ها ====================
+let currentTab = 'home';
+let gameInitialized = false;
+
+function switchTab(tabName) {
+    if (currentTab === 'game' && tabName !== 'game') {
+        if (typeof pauseGameTimer === 'function') pauseGameTimer();
+    }
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.mobile-nav-btn').forEach(el => el.classList.remove('active'));
+
+    const targetContent = document.getElementById('tab-' + tabName);
+    if (targetContent) targetContent.classList.add('active');
+    const targetBtn = document.querySelector('.nav-tab[data-tab="' + tabName + '"]');
+    if (targetBtn) targetBtn.classList.add('active');
+    const targetMobile = document.querySelector('.mobile-nav-btn[data-mtab="' + tabName + '"]');
+    if (targetMobile) targetMobile.classList.add('active');
+
+    currentTab = tabName;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (tabName === 'progress' && typeof renderProgress === 'function') renderProgress();
+    if (tabName === 'game' && !gameInitialized) gameInitialized = true;
+
+    // GSAP: انیمیشن ورود کارت‌ها
+    if (typeof gsap !== 'undefined' && targetContent) {
+        setTimeout(() => {
+            const cards = targetContent.querySelectorAll('.glass, .glass-accent, .tilt-card');
+            if (cards.length > 0) {
+                gsap.fromTo(cards,
+                    { opacity: 0, y: 50, scale: 0.96 },
+                    { opacity: 1, y: 0, scale: 1, duration: 0.6, stagger: 0.04, ease: 'power3.out', clearProps: 'transform,opacity' }
+                );
+            }
+            // آواتار درباره شناور
+            if (tabName === 'about') {
+                const avatar = document.getElementById('avatar-ring');
+                if (avatar) {
+                    gsap.to(avatar, { y: -10, duration: 2, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+                }
+                const teacher = document.getElementById('teacher-card');
+                if (teacher) {
+                    gsap.fromTo(teacher,
+                        { opacity: 0, y: 60, scale: 0.94 },
+                        { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: 'back.out(1.5)', delay: 0.3, clearProps: 'transform,opacity' }
+                    );
+                }
+            }
+        }, 60);
+    }
+}
+
+function showSubTab(subId) {
+    document.querySelectorAll('#tab-lesson [id^="sub-"]').forEach(el => el.classList.add('hidden'));
+    document.getElementById(subId)?.classList.remove('hidden');
+    document.querySelectorAll('#tab-lesson .sub-tab').forEach(btn => btn.classList.remove('active'));
+    document.getElementById('btn-' + subId)?.classList.add('active');
+}
+
+// ==================== محتوا ====================
+const vocabList = [
+    { w: 'نابرابر', m: 'ناعادلانه، غیرمنصفانه' }, { w: 'فوق‌باور', m: 'فراتر از درک و فهم، باورنکردنی' },
+    { w: 'بدعهد', m: 'پیمان‌شکن، بی‌وفا' }, { w: 'بی‌امان', m: 'بی‌وقفه، پشت سر هم' },
+    { w: 'باروت', m: 'مجاز از گلوله و مهمات' }, { w: 'مهد', m: 'جایگاه، گهواره' },
+    { w: 'افق', m: 'کرانهٔ آسمان' }, { w: 'کمند', m: 'طناب، بند' },
+    { w: 'رَست', m: 'رها شد، نجات یافت' }, { w: 'تلّ', m: 'تپه، بلندی خاک' },
+    { w: 'شطّ', m: 'رود بزرگ' }, { w: 'بغض', m: 'گرفتگی و ناراحتی درونی' },
+];
+const vocabGrid = document.getElementById('vocab-grid');
+if (vocabGrid) {
+    vocabList.forEach((v, i) => {
+        const c = document.createElement('div');
+        c.className = 'tilt-card glass rounded-2xl p-4';
+        c.innerHTML = `<div class="flex items-start gap-3"><i class="fa-solid fa-bookmark mt-1" style="color: var(--accent);"></i><div><span class="font-black text-base" style="color: var(--accent);">${v.w}</span><p class="text-sm mt-1" style="color: var(--text-dim);">${v.m}</p></div></div>`;
+        vocabGrid.appendChild(c);
+    });
+}
+const rhetoricList = [
+    { n: 'تشخیص (جان‌بخشی)', c: 'border-yellow-500', t: 'text-yellow-400', ex: '«تیرهای وحشی و سرکش» / «چشم در چشم افق می‌دوخت» / «در دهان تانک‌ها می‌سوخت» / «شهر، شیرمردان را صدا می‌زد» / «آسمان دف می‌زد»' },
+    { n: 'تشبیه', c: 'border-blue-500', t: 'text-blue-400', ex: '«ایمان مانند سلاح» / «مثل یک موج خروشان» / «مثل کوهی آهنین» / «کودکی از جنس نارنجک»' },
+    { n: 'جناس', c: 'border-green-500', t: 'text-green-400', ex: '«سرکش» و «ترکش» (جناس اختلافی) / «جست» و «رست»' },
+    { n: 'مراعات نظیر', c: 'border-purple-500', t: 'text-purple-400', ex: '«آتش و باروت» / «موشک، خمپاره، ترکش، تانک» / «کمان و تیر»' },
+    { n: 'تلمیح', c: 'border-red-500', t: 'text-red-400', ex: 'اشاره به «آرش کمانگیر»، «سیاوش» و «دستان» / اشاره به واقعهٔ دفاع مقدس' },
+    { n: 'کنایه', c: 'border-amber-500', t: 'text-amber-400', ex: '«غروب آفتاب خویش» (نابودی) / «بغض خود را خورد» (کنترل خشم) / «خانه‌هامان تنگ خواهد شد»' },
+    { n: 'واج‌آرایی', c: 'border-cyan-500', t: 'text-cyan-400', ex: 'تکرار حرف «خ» در «خانه‌های خاک و خون خورده» / تکرار «ک» و «گ»' },
+];
+const rhetoricGrid = document.getElementById('rhetoric-grid');
+if (rhetoricGrid) {
+    rhetoricList.forEach(r => {
+        const c = document.createElement('div');
+        c.className = `tilt-card glass rounded-2xl p-5 border-r-4 ${r.c}`;
+        c.innerHTML = `<h3 class="font-black text-base mb-2 ${r.t}">${r.n}</h3><p class="text-xs md:text-sm leading-relaxed" style="color: var(--text-dim);">${r.ex}</p>`;
+        rhetoricGrid.appendChild(c);
+    });
+}
+const conceptsList = [
+    { i: 'fa-flag', t: 'دفاع مقدس', d: 'شعر به واقعهٔ دفاع مقدس و جنگ تحمیلی ایران و عراق اشاره دارد.' },
+    { i: 'fa-child', t: 'شهید حسین فهمیده', d: 'کودک ۱۳ ساله‌ای که با بستن نارنجک به خود، تانک دشمن را منفجر کرد.' },
+    { i: 'fa-hands-praying', t: 'ایمان به عنوان سلاح', d: 'رزمندگان ایرانی با وجود کمبود تجهیزات، با ایمان می‌جنگیدند.' },
+    { i: 'fa-city', t: 'خرمشهر', d: 'شهر خونین که نماد مقاومت و ایستادگی در برابر دشمن است.' },
+    { i: 'fa-bow-arrow', t: 'آرش کمانگیر', d: 'اسطورهٔ ایرانی که با فداکاری مرز ایران را گسترش داد. حسین فهمیده «آرشی دیگر» است.' },
+    { i: 'fa-shield-halved', t: 'سیاوش و دستان', d: 'سیاوش نماد پاکی و مظلومیت، دستان پدر رستم و پهلوان شاهنامه.' },
+];
+const conceptsGrid = document.getElementById('concepts-grid');
+if (conceptsGrid) {
+    conceptsList.forEach(c => {
+        const d = document.createElement('div');
+        d.className = 'tilt-card glass rounded-2xl p-5 flex items-start gap-4';
+        d.innerHTML = `<i class="fa-solid ${c.i} text-2xl mt-1" style="color: var(--accent);"></i><div><h3 class="font-black text-base mb-1">${c.t}</h3><p class="text-sm leading-relaxed" style="color: var(--text-dim);">${c.d}</p></div>`;
+        conceptsGrid.appendChild(d);
+    });
+}
+const charactersList = [
+    { i: 'fa-bow-arrow', t: 'آرش کمانگیر', d: 'پهلوان اسطوره‌ای ایران که با پرتاب تیر، مرز ایران را گسترش داد. نماد فداکاری و شجاعت.' },
+    { i: 'fa-heart', t: 'شهید حسین فهمیده', d: 'نوجوان ۱۳ ساله‌ای که در جنگ تحمیلی با بستن نارنجک به خود، تانک دشمن را منفجر کرد.' },
+    { i: 'fa-shield', t: 'سیاوش', d: 'شاهزادهٔ پاک و بی‌گناه شاهنامه که به ناحق کشته شد. نماد پاکی و مظلومیت.' },
+    { i: 'fa-fist-raised', t: 'دستان', d: 'پدر رستم و از پهلوانان شاهنامه. تیغ آتش‌خیز او نماد قدرت و دلاوری است.' },
+];
+const charactersGrid = document.getElementById('characters-grid');
+if (charactersGrid) {
+    charactersList.forEach(c => {
+        const d = document.createElement('div');
+        d.className = 'char-card tilt-card glass rounded-2xl p-5';
+        d.innerHTML = `<div class="flex items-start gap-4"><i class="fa-solid ${c.i} text-3xl mt-1" style="color: var(--accent);"></i><div><h3 class="font-black text-lg mb-2" style="color: var(--accent);">${c.t}</h3><p class="text-sm leading-relaxed" style="color: var(--text-dim);">${c.d}</p></div></div>`;
+        charactersGrid.appendChild(d);
+    });
+}
+const timelineList = [
+    { year: '۱۳۵۹', t: 'شروع جنگ تحمیلی', d: 'عراق به ایران حمله کرد. جنگ نابرابر و فوق‌باور آغاز شد.' },
+    { year: '۱۳۵۹', t: 'محاصرهٔ خرمشهر', d: 'شهر خرمشهر زیر آتش سنگین دشمن قرار گرفت و مقاومت مردم آغاز شد.' },
+    { year: '۱۳۵۹', t: 'شهادت حسین فهمیده', d: 'نوجوان ۱۳ ساله در خرمشهر با نارنجک به تانک دشمن حمله کرد و شهید شد.' },
+    { year: '۱۳۶۱', t: 'آزادسازی خرمشهر', d: 'عملیات بیت‌المقدس و آزادسازی خرمشهر؛ نقطهٔ عطف دفاع مقدس.' },
+    { year: '۱۳۶۷', t: 'پایان جنگ', d: 'قطعنامهٔ ۵۹۸ و پایان هشت سال دفاع مقدس.' },
+];
+const timelineGrid = document.getElementById('timeline-grid');
+if (timelineGrid) {
+    timelineGrid.innerHTML = '<div class="glass rounded-2xl p-6">' + timelineList.map(t => `<div class="timeline-item"><div class="text-xs font-bold mb-1" style="color: var(--accent);">${t.year}</div><h3 class="font-black text-base mb-1">${t.t}</h3><p class="text-sm" style="color: var(--text-dim);">${t.d}</p></div>`).join('') + '</div>';
+}
+const examList = [
+    { q: '«جنگی نابرابر» به چه معناست؟', a: 'جنگ ناعادلانه و غیرمنصفانه' },
+    { q: '«فوق‌باور» یعنی چه؟', a: 'فراتر از درک و فهم، باورنکردنی' },
+    { q: 'در «تیرهای وحشی و سرکش» چه آرایه‌ای است؟', a: 'تشخیص (جان‌بخشی)' },
+    { q: '«غروب آفتاب خویش» کنایه از چیست؟', a: 'نابودی و پایان عمر شهر' },
+    { q: '«مثل کوهی آهنین هستم» چه آرایه‌ای دارد؟', a: 'تشبیه' },
+    { q: '«سرکش و ترکش» چه آرایه‌ای دارند؟', a: 'جناس' },
+    { q: '«در رگش، خون سیاوش را نمی‌دیدند» به چه اشاره دارد؟', a: 'پاکی و مظلومیت (تلمیح)' },
+    { q: '«خانه‌هامان تنگ خواهد شد» یعنی چه؟', a: 'کوچک شدن سرزمین' },
+    { q: '«کودکی از جنس نارنجک» بیانگر چیست؟', a: 'شجاعت و نیروی انفجاری حسین فهمیده' },
+];
+const examGrid = document.getElementById('exam-grid');
+if (examGrid) {
+    examList.forEach((e, i) => {
+        const d = document.createElement('div');
+        d.className = 'glass rounded-2xl p-4';
+        d.innerHTML = `<div class="font-black mb-2 text-sm" style="color: var(--accent);">س ${toPersian(i+1)}: ${e.q}</div><div class="text-sm" style="color: var(--text-dim);"><i class="fa-solid fa-check-circle ml-1" style="color: #4ade80;"></i> ${e.a}</div>`;
+        examGrid.appendChild(d);
+    });
+}
+const summaryContent = document.getElementById('summary-content');
+if (summaryContent) {
+    summaryContent.innerHTML = `
+        <div class="glass rounded-3xl p-6 md:p-10 leading-relaxed">
+            <h3 class="text-2xl font-black mb-4" style="color: var(--accent);"><i class="fa-solid fa-file-lines ml-2"></i> جزوهٔ خلاصهٔ درس دهم</h3>
+            <div class="space-y-4 text-sm md:text-base">
+                <div><h4 class="font-black mb-2" style="color: var(--accent);">📌 موضوع اصلی</h4><p style="color: var(--text-dim);">شعر «آرشی دیگر» در وصف شجاعت و فداکاری شهید حسین فهمیده، نوجوان ۱۳ ساله‌ای که در دفاع مقدس با بستن نارنجک به خود، تانک دشمن را منفجر کرد.</p></div>
+                <div><h4 class="font-black mb-2" style="color: var(--accent);">📌 مضامین کلیدی</h4><ul class="list-disc pr-6 space-y-1" style="color: var(--text-dim);"><li>جنگ نابرابر ایران و عراق</li><li>ایمان به عنوان تنها سلاح رزمندگان</li><li>مقاومت خرمشهر و شهرهای مرزی</li><li>تلمیح به داستان‌های کهن (آرش، سیاوش، دستان)</li></ul></div>
+                <div><h4 class="font-black mb-2" style="color: var(--accent);">📌 آرایه‌های مهم</h4><ul class="list-disc pr-6 space-y-1" style="color: var(--text-dim);"><li>تشخیص: «تیرهای وحشی و سرکش»</li><li>تشبیه: «مثل کوهی آهنین»، «کودکی از جنس نارنجک»</li><li>کنایه: «غروب آفتاب خویش»</li><li>تلمیح: آرش، سیاوش، دستان</li></ul></div>
+                <div><h4 class="font-black mb-2" style="color: var(--accent);">📌 پیام اصلی</h4><p style="color: var(--text-dim);">ایمان، شجاعت و عشق به وطن می‌تواند از یک نوجوان، قهرمانی بسازد که تاریخ او را فراموش نکند. هر نسل، «آرشِ» خود را دارد.</p></div>
+            </div>
+            <button onclick="window.print()" class="mt-6 px-6 py-3 rounded-xl font-bold no-print" style="background: linear-gradient(135deg, var(--accent), var(--accent-2)); color:#060914;"><i class="fa-solid fa-print ml-2"></i> چاپ این جزوه</button>
+        </div>
+    `;
+}
+
+// tilt effect
+function attachTilt(sel) {
+    document.querySelectorAll(sel).forEach(card => {
+        card.addEventListener('mousemove', e => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left, y = e.clientY - rect.top;
+            const cx = rect.width / 2, cy = rect.height / 2;
+            const rx = ((y - cy) / cy) * -5, ry = ((x - cx) / cx) * 5;
+            card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.02)`;
+        });
+        card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+    });
+}
+attachTilt('.tilt-card');
+
+// ==================== سؤالات ====================
+const QUESTIONS = [
+    { q: '«جنگی نابرابر» به چه معناست؟', o: ['جنگ دوستانه', 'جنگ عادلانه', 'جنگ ناعادلانه', 'جنگ کوتاه'], a: 2, e: '«نابرابر» یعنی ناعادلانه.' },
+    { q: '«تیرهای وحشی و سرکش» چه آرایه‌ای دارد؟', o: ['تضاد', 'تشخیص', 'اغراق', 'ایهام'], a: 1, e: 'صفات انسانی برای تیرها؛ تشخیص.' },
+    { q: '«در دهان تانک‌ها می‌سوخت» چه آرایه‌ای؟', o: ['تشبیه', 'کنایه', 'تشخیص', 'جناس'], a: 2, e: 'جان‌بخشی به تانک.' },
+    { q: '«این طرف، تنها سلاح جنگ، ایمان بود» یعنی؟', o: ['سلاح نداشتند', 'ایمان جایگزین سلاح', 'دشمن ایمان داشت', 'جنگ بدون سلاح'], a: 1, e: 'رزمندگان با ایمان می‌جنگیدند.' },
+    { q: '«غروب آفتاب خویش» کنایه از؟', o: ['پایان روز', 'نابودی و پایان عمر شهر', 'طلوع خورشید', 'شب‌شدن'], a: 1, e: 'غروب کنایه از نابودی.' },
+    { q: '«کودکی از جنس نارنجک» بیانگر؟', o: ['کودک نارنجک داشت', 'شجاعت و نیروی انفجاری', 'بازی کودکانه', 'ترس دشمن'], a: 1, e: 'تشبیه شجاعت.' },
+    { q: '«سرکش و ترکش» چه آرایه‌ای؟', o: ['جناس', 'تضاد', 'کنایه', 'استعاره'], a: 0, e: 'جناس اختلافی.' },
+    { q: '«خانه‌های خاک و خون خورده» کدام؟', o: ['جناس', 'واج‌آرایی «خ»', 'تضاد', 'تلمیح'], a: 1, e: 'تکرار حرف «خ».' },
+    { q: '«آرشی دیگر» به کدام شخصیت؟', o: ['آرش کمانگیر', 'حسین فهمیده', 'سیاوش', 'دستان'], a: 1, e: 'شهید حسین فهمیده.' },
+    { q: '«مثل کوهی آهنین هستم» چه آرایه؟', o: ['تشخیص', 'تشبیه', 'کنایه', 'مراعات نظیر'], a: 1, e: '«مثل» نشانهٔ تشبیه.' },
+    { q: '«از کمند آرزوها رست» کنایه از؟', o: ['آزاد شدن از آرزوها', 'فراموش کردن آرزو', 'رسیدن به آرزو', 'بستن کمند'], a: 0, e: 'رَست یعنی رها شد.' },
+    { q: '«خط دشمن، گیج و سرگردان» چه آرایه؟', o: ['تشبیه', 'تشخیص', 'کنایه', 'اغراق'], a: 1, e: 'صفات انسانی؛ تشخیص.' },
+    { q: '«تیغ آتش‌خیز دستان» به کدام شخصیت؟', o: ['آرش', 'سیاوش', 'دستان (پدر رستم)', 'حسین فهمیده'], a: 2, e: 'تلمیح به شاهنامه.' },
+    { q: '«در رگش، خون سیاوش را نمی‌دیدند» به چه اشاره؟', o: ['پاکی و مظلومیت', 'خون‌ریزی', 'جنگاوری', 'ترس'], a: 0, e: 'سیاوش نماد پاکی.' },
+    { q: '«خانه‌هامان تنگ خواهد شد» یعنی؟', o: ['خانه‌ها کوچک می‌شوند', 'کوچک شدن سرزمین', 'جابه‌جایی', 'خرابی خانه'], a: 1, e: 'کنایه از کوچک شدن سرزمین.' },
+    { q: '«فوق‌باور» یعنی؟', o: ['خیلی سخت', 'فراتر از درک و باور', 'خیلی آسان', 'قابل پیش‌بینی'], a: 1, e: 'فراتر از باور عادی.' },
+    { q: '«بدعهد» یعنی؟', o: ['بی‌وفا و پیمان‌شکن', 'قهرمان', 'شجاع', 'باهوش'], a: 0, e: 'پیمان‌شکن.' },
+    { q: '«مهد شیران و دلیران» یعنی؟', o: ['جایگاه شیرها', 'جایگاه دلاوران', 'باغ وحش', 'میدان جنگ'], a: 1, e: 'جایگاه پهلوانان.' },
+    { q: '«تلّی از خاکستر خاموش» یعنی؟', o: ['تپه‌ای از خاکستر', 'کوهی بلند', 'شهر بزرگ', 'رودخانه'], a: 0, e: 'تلّ یعنی تپه.' },
+    { q: '«شطّ خرمشهر» یعنی؟', o: ['رود بزرگ خرمشهر', 'کوه خرمشهر', 'شهر خرمشهر', 'پل خرمشهر'], a: 0, e: 'شطّ یعنی رود بزرگ.' },
+];
+
+// ==================== کوییز ====================
+let quiz = {
+    mode: 'normal', difficulty: 'medium', questions: [], currentQ: 0, score: 0, answered: false,
+    lives: 3, combo: 1, bestCombo: 1, correctCount: 0, answeredCount: 0,
+    timerInterval: null, timeLeft: 20, maxTime: 20,
+    wrongAnswers: [], powerups: { fifty: 1, freeze: 1, skip: 1 },
+    isDaily: false, multiplier: 1, finished: false
+};
+function setDifficulty(d) { quiz.difficulty = d; document.querySelectorAll('.difficulty-btn').forEach(b => b.classList.toggle('active', b.dataset.diff === d)); }
+function startQuiz(mode) {
+    quiz.mode = mode; quiz.isDaily = false;
+    quiz.questions = shuffle(QUESTIONS).map(q => ({ ...q, options: shuffle(q.o.map((text, i) => ({ text, correct: i === q.a }))) }));
+    if (mode === 'speed') { quiz.maxTime = 10; quiz.multiplier = 2; }
+    else if (mode === 'practice') { quiz.maxTime = 999; quiz.multiplier = 1; }
+    else { quiz.maxTime = quiz.difficulty === 'easy' ? 30 : quiz.difficulty === 'medium' ? 20 : 15; quiz.multiplier = quiz.difficulty === 'hard' ? 1.5 : 1; }
+    if (quiz.mode !== 'survival') quiz.questions = quiz.questions.slice(0, 15);
+    quiz.currentQ = 0; quiz.score = 0; quiz.answered = false;
+    quiz.lives = 3; quiz.combo = 1; quiz.bestCombo = 1;
+    quiz.correctCount = 0; quiz.answeredCount = 0;
+    quiz.wrongAnswers = []; quiz.finished = false;
+    quiz.powerups = { fifty: 1, freeze: 1, skip: 1 };
+    document.getElementById('quiz-selector').style.display = 'none';
+    document.getElementById('game-container').style.display = 'block';
+    document.getElementById('question-box').style.display = 'block';
+    document.getElementById('result-box').classList.add('hidden');
+    document.getElementById('feedback').classList.add('hidden');
+    document.getElementById('next-btn').classList.add('hidden');
+    document.getElementById('powerups').style.display = 'flex';
+    document.getElementById('timer-wrapper').style.display = quiz.mode === 'practice' ? 'none' : 'flex';
+    document.getElementById('q-total').textContent = toPersian(quiz.questions.length);
+    updatePowerups();
+    loadQuestion();
+}
+function startDailyChallenge() {
+    const today = new Date().toDateString();
+    if (state.dailyDate === today && state.dailyDone) { showToast('امروز چالش را انجام دادی!'); return; }
+    quiz.isDaily = true;
+    const seed = new Date().getDate() + new Date().getMonth() * 31;
+    const q = QUESTIONS[seed % QUESTIONS.length];
+    quiz.questions = [{ ...q, options: shuffle(q.o.map((text, i) => ({ text, correct: i === q.a }))) }];
+    quiz.mode = 'normal'; quiz.currentQ = 0; quiz.score = 0; quiz.answered = false;
+    quiz.lives = 3; quiz.combo = 1; quiz.bestCombo = 1;
+    quiz.correctCount = 0; quiz.answeredCount = 0;
+    quiz.wrongAnswers = []; quiz.finished = false;
+    quiz.multiplier = 2; quiz.maxTime = 20;
+    quiz.powerups = { fifty: 0, freeze: 0, skip: 0 };
+    document.getElementById('quiz-selector').style.display = 'none';
+    document.getElementById('game-container').style.display = 'block';
+    document.getElementById('question-box').style.display = 'block';
+    document.getElementById('result-box').classList.add('hidden');
+    document.getElementById('feedback').classList.add('hidden');
+    document.getElementById('next-btn').classList.add('hidden');
+    document.getElementById('powerups').style.display = 'flex';
+    document.getElementById('timer-wrapper').style.display = 'flex';
+    document.getElementById('q-total').textContent = '۱';
+    updatePowerups();
+    loadQuestion();
+}
+function backToQuizSelector() {
+    pauseGameTimer();
+    document.getElementById('quiz-selector').style.display = 'block';
+    document.getElementById('game-container').style.display = 'none';
+    updateDailyButton();
+}
+function updateDailyButton() {
+    const today = new Date().toDateString();
+    const btn = document.getElementById('daily-btn');
+    if (!btn) return;
+    if (state.dailyDate === today && state.dailyDone) { btn.textContent = '✓ انجام شد'; btn.disabled = true; btn.style.opacity = 0.5; }
+    else { btn.textContent = 'شروع چالش'; btn.disabled = false; btn.style.opacity = 1; }
+}
+function updatePowerups() {
+    ['fifty', 'freeze', 'skip'].forEach(k => {
+        const cnt = document.getElementById('cnt-' + k);
+        const btn = document.getElementById('pu-' + k);
+        if (cnt) cnt.textContent = toPersian(quiz.powerups[k]);
+        if (btn) btn.disabled = quiz.powerups[k] <= 0 || quiz.mode === 'practice';
+    });
+}
+function usePowerup(type) {
+    if (quiz.answered || quiz.powerups[type] <= 0) return;
+    if (type === 'fifty') { quiz.powerups.fifty--; const btns = [...document.querySelectorAll('#options-container .option-btn')]; const wrong = btns.filter(b => b.dataset.correct === 'false'); wrong.slice(0, 2).forEach(b => { b.disabled = true; b.style.opacity = '0.25'; }); }
+    else if (type === 'freeze') { quiz.powerups.freeze--; pauseGameTimer(); showToast('❄️ زمان ۵ ثانیه فریز شد!'); setTimeout(() => { if (!quiz.answered) startTimer(); }, 5000); }
+    else if (type === 'skip') { quiz.powerups.skip--; nextQuestion(); }
+    updatePowerups();
+}
+const qText = document.getElementById('question-text');
+const optionsContainer = document.getElementById('options-container');
+const feedbackEl = document.getElementById('feedback');
+const nextBtn = document.getElementById('next-btn');
+const progressBar = document.getElementById('progress-bar');
+const qCounter = document.getElementById('q-counter');
+const scoreDisplay = document.getElementById('score-display');
+const comboDisplay = document.getElementById('combo-display');
+const livesContainer = document.getElementById('lives-container');
+const questionBox = document.getElementById('question-box');
+const resultBox = document.getElementById('result-box');
+const timerCircle = document.getElementById('timer-circle');
+const timerText = document.getElementById('timer-text');
+const CIRCUMFERENCE = 2 * Math.PI * 34;
+
+function updateLives() {
+    livesContainer.innerHTML = '';
+    if (quiz.mode === 'practice') return;
+    for (let i = 0; i < 3; i++) {
+        const h = document.createElement('i');
+        h.className = 'fa-solid fa-heart heart ' + (i < quiz.lives ? 'text-red-500' : 'lost');
+        if (i >= quiz.lives) { h.style.color = 'var(--text-dim2)'; }
+        livesContainer.appendChild(h);
+    }
+}
+function startTimer() {
+    clearInterval(quiz.timerInterval);
+    if (quiz.timeLeft <= 0) quiz.timeLeft = quiz.maxTime;
+    timerText.textContent = toPersian(quiz.timeLeft);
+    timerCircle.style.strokeDashoffset = CIRCUMFERENCE * (1 - quiz.timeLeft / quiz.maxTime);
+    timerCircle.style.stroke = quiz.timeLeft <= quiz.maxTime * 0.25 ? '#ef4444' : quiz.timeLeft <= quiz.maxTime * 0.5 ? '#f59e0b' : 'var(--accent)';
+    quiz.timerInterval = setInterval(() => {
+        quiz.timeLeft--;
+        timerText.textContent = toPersian(Math.max(0, quiz.timeLeft));
+        timerCircle.style.strokeDashoffset = CIRCUMFERENCE * (1 - quiz.timeLeft / quiz.maxTime);
+        if (quiz.timeLeft <= quiz.maxTime * 0.25) timerCircle.style.stroke = '#ef4444';
+        else if (quiz.timeLeft <= quiz.maxTime * 0.5) timerCircle.style.stroke = '#f59e0b';
+        if (quiz.timeLeft <= 5 && quiz.timeLeft > 0) playTick();
+        if (quiz.timeLeft <= 0) { clearInterval(quiz.timerInterval); quiz.timerInterval = null; if (!quiz.answered) handleTimeout(); }
+    }, 1000);
+}
+function pauseGameTimer() { if (quiz.timerInterval) { clearInterval(quiz.timerInterval); quiz.timerInterval = null; } }
+function handleTimeout() {
+    quiz.answered = true;
+    if (quiz.mode !== 'practice') quiz.lives--;
+    quiz.combo = 1; comboDisplay.textContent = '×۱';
+    playWrong(); vibrate([100]);
+    const q = quiz.questions[quiz.currentQ];
+    const allBtns = optionsContainer.querySelectorAll('.option-btn');
+    allBtns.forEach(b => b.disabled = true);
+    const correctIdx = [...q.options].findIndex(o => o.correct);
+    if (allBtns[correctIdx]) allBtns[correctIdx].classList.add('option-correct');
+    quiz.wrongAnswers.push({ q: q.q, correct: q.options[correctIdx].text, e: q.e });
+    feedbackEl.className = 'mt-6 p-4 rounded-2xl text-center font-bold text-sm';
+    feedbackEl.style.background = 'rgba(239,68,68,0.15)'; feedbackEl.style.color = '#fca5a5'; feedbackEl.style.border = '1px solid rgba(239,68,68,0.3)';
+    feedbackEl.innerHTML = '<i class="fa-solid fa-clock ml-1"></i> زمان تمام شد!<br><span class="font-normal text-xs mt-1 block" style="color: var(--text-dim);">' + q.e + '</span>';
+    feedbackEl.classList.remove('hidden');
+    quiz.answeredCount++;
+    updateLives();
+    if (quiz.lives <= 0 && quiz.mode !== 'practice') setTimeout(() => showResult(true), 1200);
+    else nextBtn.classList.remove('hidden');
+}
+function loadQuestion() {
+    quiz.answered = false; quiz.combo = 1; comboDisplay.textContent = '×۱';
+    updateLives();
+    const q = quiz.questions[quiz.currentQ];
+    qText.textContent = q.q;
+    optionsContainer.innerHTML = '';
+    feedbackEl.classList.add('hidden');
+    nextBtn.classList.add('hidden');
+    q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn w-full text-right px-4 md:px-5 py-3 md:py-4 rounded-2xl font-bold text-sm md:text-base';
+        btn.textContent = opt.text;
+        btn.dataset.correct = opt.correct ? 'true' : 'false';
+        btn.onclick = () => selectOption(idx, btn);
+        optionsContainer.appendChild(btn);
+    });
+    qCounter.textContent = toPersian(quiz.currentQ + 1);
+    scoreDisplay.textContent = toPersian(quiz.score);
+    progressBar.style.width = (quiz.currentQ / quiz.questions.length * 100) + '%';
+    quiz.timeLeft = quiz.maxTime;
+    if (quiz.mode !== 'practice') startTimer();
+    // GSAP ورود گزینه‌ها
+    if (typeof gsap !== 'undefined') {
+        gsap.fromTo('#options-container .option-btn',
+            { opacity: 0, x: 30 },
+            { opacity: 1, x: 0, duration: 0.4, stagger: 0.08, ease: 'power2.out' }
+        );
+    }
+}
+function selectOption(idx, btn) {
+    if (quiz.answered) return;
+    quiz.answered = true;
+    clearInterval(quiz.timerInterval); quiz.timerInterval = null;
+    const q = quiz.questions[quiz.currentQ];
+    const allBtns = optionsContainer.querySelectorAll('.option-btn');
+    allBtns.forEach(b => b.disabled = true);
+    if (btn.dataset.correct === 'true') {
+        btn.classList.add('option-correct');
+        quiz.correctCount++;
+        quiz.combo++;
+        if (quiz.combo > quiz.bestCombo) quiz.bestCombo = quiz.combo;
+        comboDisplay.textContent = '×' + toPersian(quiz.combo);
+        comboDisplay.classList.add('pop'); setTimeout(() => comboDisplay.classList.remove('pop'), 350);
+        const speedBonus = quiz.mode === 'practice' ? 0 : Math.floor(quiz.timeLeft / 4);
+        const comboBonus = (quiz.combo - 1) * 2;
+        const points = Math.round((10 + speedBonus + comboBonus) * quiz.multiplier);
+        quiz.score += points;
+        scoreDisplay.textContent = toPersian(quiz.score);
+        scoreDisplay.classList.add('pop'); setTimeout(() => scoreDisplay.classList.remove('pop'), 300);
+        if (quiz.combo >= 3) playCombo(); else playCorrect();
+        vibrate([30]);
+        shootArrow();
+        feedbackEl.className = 'mt-6 p-4 rounded-2xl text-center font-bold text-sm';
+        feedbackEl.style.background = 'rgba(34,197,94,0.15)'; feedbackEl.style.color = '#86efac'; feedbackEl.style.border = '1px solid rgba(34,197,94,0.3)';
+        feedbackEl.innerHTML = `<i class="fa-solid fa-check-circle ml-1"></i> آفرین! <span style="color: var(--accent);">+${toPersian(points)} امتیاز</span>${quiz.combo > 1 ? ` <span style="color:#fb923c;">(کمبو ×${toPersian(quiz.combo)})</span>` : ''}<br><span class="font-normal text-xs mt-1 block" style="color: var(--text-dim);">${q.e}</span>`;
+    } else {
+        btn.classList.add('option-wrong');
+        btn.classList.add('shake'); setTimeout(() => btn.classList.remove('shake'), 400);
+        const correctIdx = [...q.options].findIndex(o => o.correct);
+        if (allBtns[correctIdx]) allBtns[correctIdx].classList.add('option-correct');
+        if (quiz.mode !== 'practice') quiz.lives--;
+        quiz.combo = 1; comboDisplay.textContent = '×۱';
+        playWrong(); vibrate([100, 50, 100]);
+        quiz.wrongAnswers.push({ q: q.q, correct: q.options[correctIdx].text, e: q.e });
+        feedbackEl.className = 'mt-6 p-4 rounded-2xl text-center font-bold text-sm';
+        feedbackEl.style.background = 'rgba(239,68,68,0.15)'; feedbackEl.style.color = '#fca5a5'; feedbackEl.style.border = '1px solid rgba(239,68,68,0.3)';
+        feedbackEl.innerHTML = '<i class="fa-solid fa-times-circle ml-1"></i> اشتباه بود!<br><span class="font-normal text-xs mt-1 block" style="color: var(--text-dim);">' + q.e + '</span>';
+        // GSAP قلب شکستن
+        if (typeof gsap !== 'undefined') {
+            const hearts = livesContainer.querySelectorAll('.heart');
+            const brokenHeart = hearts[quiz.lives];
+            if (brokenHeart) {
+                gsap.fromTo(brokenHeart,
+                    { scale: 1.6, rotation: 0 },
+                    { scale: 0, rotation: 360, duration: 0.5, ease: 'power2.in' }
+                );
+            }
+        }
+    }
+    feedbackEl.classList.remove('hidden');
+    quiz.answeredCount++;
+    progressBar.style.width = ((quiz.currentQ + 1) / quiz.questions.length * 100) + '%';
+    if (quiz.lives <= 0 && quiz.mode !== 'practice') setTimeout(() => showResult(true), 1500);
+    else nextBtn.classList.remove('hidden');
+}
+function nextQuestion() { quiz.currentQ++; if (quiz.currentQ >= quiz.questions.length) showResult(false); else loadQuestion(); }
+function showResult(gameOver) {
+    clearInterval(quiz.timerInterval); quiz.timerInterval = null;
+    quiz.finished = true;
+    questionBox.style.display = 'none';
+    nextBtn.classList.add('hidden');
+    feedbackEl.classList.add('hidden');
+    document.getElementById('powerups').style.display = 'none';
+    document.getElementById('timer-wrapper').style.display = 'none';
+    resultBox.classList.remove('hidden');
+
+    state.gamesPlayed++;
+    state.totalCorrect += quiz.correctCount;
+    state.totalAnswered += quiz.answeredCount;
+    if (quiz.bestCombo > state.bestCombo) state.bestCombo = quiz.bestCombo;
+    if (quiz.score > state.bestScore) state.bestScore = quiz.score;
+    const accuracy = quiz.answeredCount > 0 ? Math.round(quiz.correctCount / quiz.answeredCount * 100) : 0;
+    state.history.unshift({ date: new Date().toLocaleDateString('fa-IR'), mode: quiz.mode, score: quiz.score, correct: quiz.correctCount, total: quiz.answeredCount, accuracy });
+    if (state.history.length > 20) state.history = state.history.slice(0, 20);
+    if (quiz.isDaily) { state.dailyDate = new Date().toDateString(); state.dailyDone = true; }
+    const xpEarned = Math.round(quiz.score / 2);
+    state.xp += xpEarned;
+    saveState();
+    updateDailyButton();
+
+    document.getElementById('final-score').textContent = toPersian(quiz.score);
+    document.getElementById('final-correct').textContent = toPersian(quiz.correctCount);
+    document.getElementById('final-best-combo').textContent = '×' + toPersian(quiz.bestCombo);
+
+    let title, desc, icon, rank;
+    if (gameOver) { title = 'جان‌هایت تمام شد!'; desc = 'اشکالی ندارد؛ قهرمان واقعی هر بار قوی‌تر برمی‌خیزد.'; icon = 'fa-heart-crack'; rank = 'رتبه: در حال یادگیری'; }
+    else if (quiz.score >= 250) { title = 'آرشِ تیرانداز!'; desc = 'فوق‌العاده! تو همهٔ تیرها را به هدف زدی.'; icon = 'fa-trophy'; rank = 'رتبه: افسانه‌ای ⭐⭐⭐'; }
+    else if (quiz.score >= 180) { title = 'قهرمان خرّمشهر!'; desc = 'خیلی خوب بود! با کمی تمرین بیشتر، بی‌نقص می‌شوی.'; icon = 'fa-medal'; rank = 'رتبه: قهرمان ⭐⭐'; }
+    else if (quiz.score >= 100) { title = 'رزمندهٔ کوشا'; desc = 'خوب بود، اما هنوز جای پیشرفت هست.'; icon = 'fa-shield-halved'; rank = 'رتبه: رزمنده ⭐'; }
+    else { title = 'تازه‌کار'; desc = 'نگران نباش! هر قهرمانی از جایی شروع کرده.'; icon = 'fa-seedling'; rank = 'رتبه: تازه‌کار'; }
+    document.getElementById('result-title').textContent = title;
+    document.getElementById('result-desc').textContent = desc;
+    document.getElementById('result-icon').className = 'fa-solid ' + icon + ' text-6xl mb-4 block';
+    document.getElementById('result-icon').style.color = 'var(--accent)';
+    document.getElementById('rank-text').textContent = rank;
+
+    const review = document.getElementById('wrong-review');
+    if (quiz.wrongAnswers.length > 0) {
+        review.classList.remove('hidden');
+        review.innerHTML = '<div class="text-xs font-black mb-2" style="color: var(--accent);"><i class="fa-solid fa-list-check ml-1"></i> اشتباهاتت:</div>' +
+            quiz.wrongAnswers.map(w => `<div class="text-xs mb-2 pb-2" style="border-bottom: 1px solid var(--border);"><div style="color: #fca5a5;">✗ ${w.q}</div><div style="color: #86efac;">✓ ${w.correct}</div><div style="color: var(--text-dim); margin-top:4px;">${w.e}</div></div>`).join('');
+    } else review.classList.add('hidden');
+
+    playWin();
+    if (!gameOver && quiz.score >= 100) fireConfetti('big');
+    if (!gameOver && quiz.score >= 200) fireConfetti('mega');
+    checkAchievements();
+    renderProgress();
+    showToast(`+${toPersian(xpEarned)} XP`, 'accent');
+    // GSAP نتیجه
+    if (typeof gsap !== 'undefined') {
+        gsap.fromTo('#result-box', { opacity: 0, scale: 0.8, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: 'back.out(1.5)' });
+    }
+}
+function restartGame() {
+    document.getElementById('powerups').style.display = 'flex';
+    resultBox.classList.add('hidden');
+    questionBox.style.display = 'block';
+    if (quiz.isDaily) { quiz.isDaily = false; backToQuizSelector(); return; }
+    startQuiz(quiz.mode || 'normal');
+}
+function shareScore() {
+    const text = `من در بازی «آرشی دیگر» ${toPersian(quiz.score)} امتیاز گرفتم! 🏹 تو هم امتحان کن!`;
+    if (navigator.share) navigator.share({ title: 'آرشی دیگر', text }).catch(() => {});
+    else { navigator.clipboard?.writeText(text); showToast('📋 کپی شد!'); }
+}
+function showGameMode(mode) {
+    ['quiz', 'flashcards', 'matching', 'twoplayer'].forEach(m => { const el = document.getElementById('game-' + m); if (el) el.style.display = m === mode ? 'block' : 'none'; });
+    ['quiz', 'flashcards', 'matching', 'twoplayer'].forEach(m => { const btn = document.getElementById('btn-game-' + m); if (btn) btn.classList.toggle('active', m === mode); });
+    if (mode === 'flashcards') initFlashcards();
+    if (mode === 'matching') startMatching();
+}
+
+// ==================== فلش‌کارت ====================
+let fcIndex = 0, fcCards = [];
+function initFlashcards() { fcCards = shuffle(vocabList); fcIndex = 0; document.getElementById('fc-total').textContent = toPersian(fcCards.length); renderCard(); }
+function renderCard() {
+    if (!fcCards.length) return;
+    document.getElementById('fc-current').textContent = toPersian(fcIndex + 1);
+    document.getElementById('fc-front').textContent = fcCards[fcIndex].w;
+    document.getElementById('fc-back').textContent = fcCards[fcIndex].m;
+    document.getElementById('flashcard').classList.remove('flipped');
+    if (typeof gsap !== 'undefined') gsap.fromTo('#flashcard', { scale: 0.9, opacity: 0.5 }, { scale: 1, opacity: 1, duration: 0.4, ease: 'back.out(1.7)' });
+}
+function flipCard() { document.getElementById('flashcard').classList.toggle('flipped'); playTick(); }
+function nextCard() { fcIndex = (fcIndex + 1) % fcCards.length; renderCard(); }
+function prevCard() { fcIndex = (fcIndex - 1 + fcCards.length) % fcCards.length; renderCard(); }
+
+// ==================== تطبیق ====================
+let matchState = { words: [], meanings: [], selectedWord: null, selectedMeaning: null, matched: 0, startTime: 0, timerInterval: null };
+function startMatching() {
+    clearInterval(matchState.timerInterval);
+    const subset = shuffle(vocabList).slice(0, 6);
+    matchState.words = subset.map((v, i) => ({ id: i, text: v.w }));
+    matchState.meanings = shuffle(subset.map((v, i) => ({ id: i, text: v.m })));
+    matchState.selectedWord = null; matchState.selectedMeaning = null; matchState.matched = 0;
+    matchState.startTime = Date.now();
+    matchState.timerInterval = setInterval(() => { document.getElementById('match-timer').textContent = toPersian(Math.floor((Date.now() - matchState.startTime) / 1000)); }, 500);
+    renderMatching();
+}
+function renderMatching() {
+    const wordsEl = document.getElementById('match-words'), meaningsEl = document.getElementById('match-meanings');
+    if (!wordsEl || !meaningsEl) return;
+    wordsEl.innerHTML = ''; meaningsEl.innerHTML = '';
+    matchState.words.forEach(w => { const div = document.createElement('div'); div.className = 'match-item'; div.textContent = w.text; div.dataset.id = w.id; div.onclick = () => selectMatch('word', w.id, div); wordsEl.appendChild(div); });
+    matchState.meanings.forEach(m => { const div = document.createElement('div'); div.className = 'match-item'; div.textContent = m.text; div.dataset.id = m.id; div.onclick = () => selectMatch('meaning', m.id, div); meaningsEl.appendChild(div); });
+}
+function selectMatch(type, id, el) {
+    if (el.classList.contains('matched')) return;
+    if (type === 'word') { if (matchState.selectedWord) matchState.selectedWord.el.classList.remove('selected'); matchState.selectedWord = { id, el }; el.classList.add('selected'); }
+    else { if (matchState.selectedMeaning) matchState.selectedMeaning.el.classList.remove('selected'); matchState.selectedMeaning = { id, el }; el.classList.add('selected'); }
+    if (matchState.selectedWord && matchState.selectedMeaning) {
+        const w = matchState.selectedWord, m = matchState.selectedMeaning;
+        if (w.id === m.id) {
+            w.el.classList.remove('selected'); w.el.classList.add('matched');
+            m.el.classList.remove('selected'); m.el.classList.add('matched');
+            matchState.matched++; playCorrect(); vibrate([30]);
+            if (matchState.matched === matchState.words.length) {
+                clearInterval(matchState.timerInterval);
+                const elapsed = Math.floor((Date.now() - matchState.startTime) / 1000);
+                showToast(`🎉 تمام شد در ${toPersian(elapsed)} ثانیه!`, 'success');
+                playWin(); fireConfetti('big');
+            }
+        } else {
+            w.el.classList.add('wrong'); m.el.classList.add('wrong');
+            playWrong(); vibrate([80]);
+            setTimeout(() => { w.el.classList.remove('selected', 'wrong'); m.el.classList.remove('selected', 'wrong'); }, 500);
+        }
+        matchState.selectedWord = null; matchState.selectedMeaning = null;
+    }
+}
+
+// ==================== دو نفره ====================
+let tp = { p1: { name: '', score: 0 }, p2: { name: '', score: 0 }, turn: 1, questions: [], currentQ: 0, answered: false };
+function startTwoPlayer() {
+    tp.p1.name = document.getElementById('tp-player1').value || 'بازیکن ۱';
+    tp.p2.name = document.getElementById('tp-player2').value || 'بازیکن ۲';
+    tp.p1.score = 0; tp.p2.score = 0; tp.turn = 1; tp.currentQ = 0; tp.answered = false;
+    tp.questions = shuffle(QUESTIONS).map(q => ({ ...q, options: shuffle(q.o.map((t, i) => ({ text: t, correct: i === q.a }))) }));
+    document.getElementById('tp-selector').style.display = 'none';
+    document.getElementById('tp-game').style.display = 'block';
+    document.getElementById('tp-p1-name').textContent = tp.p1.name;
+    document.getElementById('tp-p2-name').textContent = tp.p2.name;
+    document.getElementById('tp-p1-points').textContent = '۰';
+    document.getElementById('tp-p2-points').textContent = '۰';
+    loadTPQuestion();
+}
+function loadTPQuestion() {
+    tp.answered = false;
+    const q = tp.questions[tp.currentQ];
+    document.getElementById('tp-turn').textContent = 'نوبت: ' + (tp.turn === 1 ? tp.p1.name : tp.p2.name);
+    document.getElementById('tp-question').textContent = q.q;
+    const opts = document.getElementById('tp-options'); opts.innerHTML = '';
+    q.options.forEach((o, i) => { const btn = document.createElement('button'); btn.className = 'option-btn w-full text-right px-4 py-3 rounded-2xl font-bold text-sm'; btn.textContent = o.text; btn.onclick = () => selectTPOption(btn, o.correct); opts.appendChild(btn); });
+    document.getElementById('tp-result').classList.add('hidden');
+    if (typeof gsap !== 'undefined') gsap.fromTo('#tp-options .option-btn', { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.08, ease: 'power2.out' });
+}
+function selectTPOption(btn, correct) {
+    if (tp.answered) return;
+    tp.answered = true;
+    document.querySelectorAll('#tp-options .option-btn').forEach(b => b.disabled = true);
+    if (correct) {
+        btn.classList.add('option-correct');
+        if (tp.turn === 1) { tp.p1.score++; document.getElementById('tp-p1-points').textContent = toPersian(tp.p1.score); }
+        else { tp.p2.score++; document.getElementById('tp-p2-points').textContent = toPersian(tp.p2.score); }
+        playCorrect(); vibrate([30]);
+    } else { btn.classList.add('option-wrong'); playWrong(); vibrate([80]); }
+    const result = document.getElementById('tp-result');
+    result.classList.remove('hidden');
+    if (tp.p1.score >= 5 || tp.p2.score >= 5) {
+        const winner = tp.p1.score >= 5 ? tp.p1 : tp.p2;
+        result.innerHTML = `<i class="fa-solid fa-trophy ml-2" style="color: var(--accent);"></i> برنده: ${winner.name}! 🎉`;
+        playWin(); fireConfetti('mega'); return;
+    }
+    tp.turn = tp.turn === 1 ? 2 : 1;
+    tp.currentQ = (tp.currentQ + 1) % tp.questions.length;
+    result.innerHTML = '<i class="fa-solid fa-arrow-left ml-2"></i> نوبت بعدی...';
+    setTimeout(loadTPQuestion, 1200);
+}
+
+// ==================== پیشرفت ====================
+function animateNumber(el, target) {
+    if (!el) return;
+    if (typeof gsap === 'undefined') { el.textContent = toPersian(target); return; }
+    const obj = { val: 0 };
+    gsap.to(obj, { val: target, duration: 1.2, ease: 'power2.out', onUpdate: () => { el.textContent = toPersian(Math.round(obj.val)); } });
+}
+function renderProgress() {
+    const lvl = getLevel(state.xp);
+    const ld = document.getElementById('level-display'); if (ld) ld.textContent = toPersian(lvl.level);
+    const lt = document.getElementById('level-title'); if (lt) lt.textContent = lvl.title;
+    const xb = document.getElementById('xp-bar'); if (xb) xb.style.width = (lvl.current / lvl.needed * 100) + '%';
+    const xc = document.getElementById('xp-current'); if (xc) animateNumber(xc, lvl.current);
+    const xn = document.getElementById('xp-needed'); if (xn) xn.textContent = toPersian(lvl.needed);
+    const accuracy = state.totalAnswered > 0 ? Math.round(state.totalCorrect / state.totalAnswered * 100) : 0;
+    const statsEl = document.getElementById('progress-stats');
+    if (statsEl) {
+        statsEl.innerHTML = `
+            <div class="glass rounded-2xl p-4 text-center"><i class="fa-solid fa-gamepad text-2xl mb-2" style="color: var(--accent);"></i><div class="text-2xl font-black">${toPersian(state.gamesPlayed)}</div><div class="text-xs" style="color: var(--text-dim);">بازی</div></div>
+            <div class="glass rounded-2xl p-4 text-center"><i class="fa-solid fa-check text-2xl mb-2" style="color: #4ade80;"></i><div class="text-2xl font-black">${toPersian(state.totalCorrect)}</div><div class="text-xs" style="color: var(--text-dim);">درست</div></div>
+            <div class="glass rounded-2xl p-4 text-center"><i class="fa-solid fa-percentage text-2xl mb-2" style="color: var(--accent);"></i><div class="text-2xl font-black">${toPersian(accuracy)}٪</div><div class="text-xs" style="color: var(--text-dim);">دقت</div></div>
+            <div class="glass rounded-2xl p-4 text-center"><i class="fa-solid fa-fire text-2xl mb-2" style="color: #fb923c;"></i><div class="text-2xl font-black">×${toPersian(state.bestCombo)}</div><div class="text-xs" style="color: var(--text-dim);">کمبو</div></div>
+        `;
+    }
+    renderAchievements();
+    const hist = document.getElementById('history-list');
+    if (hist) {
+        if (state.history.length === 0) hist.innerHTML = '<div class="glass rounded-xl p-4 text-center text-sm" style="color: var(--text-dim);">هنوز بازی‌ای انجام نداده‌ای</div>';
+        else hist.innerHTML = state.history.map(h => `<div class="glass rounded-xl p-3 flex justify-between items-center text-sm"><div><span style="color: var(--accent); font-weight:700;">${toPersian(h.score)}</span> امتیاز</div><div style="color: var(--text-dim);">${toPersian(h.correct)}/${toPersian(h.total)} | ${h.date}</div></div>`).join('');
+    }
+    renderHomeStats();
+}
+function renderAchievements() {
+    const list = document.getElementById('achievements-list');
+    if (!list) return;
+    list.innerHTML = ACHIEVEMENTS.map(a => {
+        const unlocked = state.achievements.includes(a.id);
+        return `<div class="achievement ${unlocked ? 'unlocked' : ''}"><i class="fa-solid ${a.icon} ach-icon"></i><div class="flex-1"><div class="font-black text-sm">${a.title}</div><div class="text-xs" style="color: var(--text-dim);">${a.desc}</div></div>${unlocked ? '<i class="fa-solid fa-check-circle text-xl" style="color: var(--accent);"></i>' : '<i class="fa-solid fa-lock text-lg" style="color: var(--text-dim2);"></i>'}</div>`;
+    }).join('');
+}
+function renderHomeStats() {
+    const el = document.getElementById('home-stats');
+    if (!el) return;
+    const lvl = getLevel(state.xp);
+    el.innerHTML = `
+        <div class="glass rounded-2xl p-4 text-center"><i class="fa-solid fa-bullseye text-2xl md:text-3xl mb-2" style="color: var(--accent);"></i><div class="text-xl md:text-2xl font-black">${toPersian(QUESTIONS.length)}</div><div class="text-xs" style="color: var(--text-dim);">سؤال چالشی</div></div>
+        <div class="glass rounded-2xl p-4 text-center"><i class="fa-solid fa-trophy text-2xl md:text-3xl mb-2" style="color: var(--accent);"></i><div class="text-xl md:text-2xl font-black">${toPersian(state.achievements.length)}/${toPersian(ACHIEVEMENTS.length)}</div><div class="text-xs" style="color: var(--text-dim);">دستاورد</div></div>
+        <div class="glass rounded-2xl p-4 text-center"><i class="fa-solid fa-gamepad text-2xl md:text-3xl mb-2" style="color: var(--accent);"></i><div class="text-xl md:text-2xl font-black">${toPersian(state.gamesPlayed)}</div><div class="text-xs" style="color: var(--text-dim);">بازی</div></div>
+        <div class="glass rounded-2xl p-4 text-center"><i class="fa-solid fa-arrow-up text-2xl md:text-3xl mb-2" style="color: var(--accent);"></i><div class="text-xl md:text-2xl font-black">سطح ${toPersian(lvl.level)}</div><div class="text-xs" style="color: var(--text-dim);">${lvl.title}</div></div>
+    `;
+}
+
+// ==================== گواهی و گزارش ====================
+function showCertificate() {
+    const name = prompt('نام دانش‌آموز:', state.studentName || '');
+    if (name === null) return;
+    state.studentName = name; saveState();
+    const lvl = getLevel(state.xp);
+    const date = new Date().toLocaleDateString('fa-IR');
+    const existing = document.getElementById('certificate-overlay');
+    if (existing) existing.remove();
+    const overlay = document.createElement('div');
+    overlay.id = 'certificate-overlay';
+    overlay.style.cssText = 'position:fixed; inset:0; background: rgba(5,7,13,0.95); z-index:10002; display:flex; align-items:center; justify-content:center; padding:20px; overflow:auto;';
+    overlay.innerHTML = `
+        <div style="background: #fff; color: #1e293b; max-width: 700px; width: 100%; padding: 50px 40px; border-radius: 20px; border: 8px double #fbbf24; text-align: center; position: relative; box-shadow: 0 30px 80px rgba(0,0,0,0.6);">
+            <div style="position:absolute; top:20px; left:20px;"><i class="fa-solid fa-bow-arrow" style="font-size: 32px; color: #fbbf24;"></i></div>
+            <div style="position:absolute; top:20px; right:20px;"><i class="fa-solid fa-bow-arrow" style="font-size: 32px; color: #fbbf24; transform: scaleX(-1);"></i></div>
+            <div style="font-size: 14px; color: #64748b; margin-bottom: 12px;">بسم الله الرحمن الرحیم</div>
+            <div style="font-size: 14px; color: #fbbf24; font-weight: 900; letter-spacing: 2px; margin-bottom: 20px;">گواهی پایان دوره</div>
+            <h1 style="font-size: 32px; font-weight: 900; color: #0f172a; margin-bottom: 20px;">آرشی دیگر</h1>
+            <div style="font-size: 16px; color: #475569; margin-bottom: 24px;">این گواهی به دانش‌آموز گرامی</div>
+            <div style="font-size: 36px; font-weight: 900; color: #fbbf24; margin: 20px 0; padding: 15px; border-top: 2px solid #fbbf24; border-bottom: 2px solid #fbbf24;">${state.studentName || 'دانش‌آموز عزیز'}</div>
+            <div style="font-size: 16px; color: #475569; line-height: 1.9; margin-bottom: 24px;">اعطا می‌شود به پاس تلاش و کوشش در یادگیری درس دهم فارسی نهم (آرشی دیگر) و کسب سطح <strong style="color: #fbbf24;">${lvl.title}</strong></div>
+            <div style="display: flex; justify-content: space-around; margin: 30px 0; padding: 20px 0; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+                <div><div style="font-size: 32px; font-weight: 900; color: #fbbf24;">${toPersian(state.xp)}</div><div style="font-size: 12px; color: #64748b;">امتیاز تجربه</div></div>
+                <div><div style="font-size: 32px; font-weight: 900; color: #fbbf24;">${toPersian(state.achievements.length)}</div><div style="font-size: 12px; color: #64748b;">دستاورد</div></div>
+                <div><div style="font-size: 32px; font-weight: 900; color: #fbbf24;">${toPersian(state.gamesPlayed)}</div><div style="font-size: 12px; color: #64748b;">بازی</div></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-top: 40px; font-size: 14px;">
+                <div style="text-align: center;"><div style="border-top: 1px solid #1e293b; padding-top: 8px; width: 150px;">تاریخ: ${date}</div></div>
+                <div style="text-align: center;"><div style="border-top: 1px solid #1e293b; padding-top: 8px; width: 150px;">امضا: آرتین سعیدپور</div></div>
+            </div>
+            <div style="font-size: 12px; color: #64748b; margin-top: 24px;">با راهنمایی استاد محترم جناب آقای حافظی</div>
+            <div style="margin-top: 30px; display: flex; gap: 10px; justify-content: center;">
+                <button onclick="window.print()" style="background: #fbbf24; color: #060914; padding: 12px 24px; border-radius: 12px; font-weight: 900; cursor: pointer; border: none; font-family: Estedad, sans-serif;"><i class="fa-solid fa-print"></i> چاپ گواهی</button>
+                <button onclick="document.getElementById('certificate-overlay').remove()" style="background: #475569; color: white; padding: 12px 24px; border-radius: 12px; font-weight: 900; cursor: pointer; border: none; font-family: Estedad, sans-serif;"><i class="fa-solid fa-times"></i> بستن</button>
+            </div>
+        </div>
+    `;
+    document.body.appendChild(overlay);
+    overlay.addEventListener('click', e => { if (e.target === overlay) overlay.remove(); });
+}
+function printReport() {
+    const lvl = getLevel(state.xp);
+    const accuracy = state.totalAnswered > 0 ? Math.round(state.totalCorrect / state.totalAnswered * 100) : 0;
+    const date = new Date().toLocaleDateString('fa-IR');
+    const win = window.open('', '_blank');
+    win.document.write(`<!DOCTYPE html><html dir="rtl"><head><title>گزارش - آرشی دیگر</title><style>body{font-family:Estedad,Tahoma,sans-serif;padding:40px;color:#1e293b;direction:rtl}h1{color:#fbbf24;text-align:center}.header{text-align:center;margin-bottom:30px;padding-bottom:20px;border-bottom:3px solid #fbbf24}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:20px 0}.stat{padding:15px;border:2px solid #e2e8f0;border-radius:12px;text-align:center}.stat-value{font-size:28px;font-weight:900;color:#fbbf24}.stat-label{font-size:12px;color:#64748b;margin-top:4px}table{width:100%;border-collapse:collapse;margin:20px 0}th,td{padding:10px;border-bottom:1px solid #e2e8f0;text-align:right}th{background:#f1f5f9;font-weight:900}.footer{margin-top:40px;text-align:center;color:#64748b;font-size:12px;padding-top:20px;border-top:1px solid #e2e8f0}</style></head><body><div class="header"><h1>گزارش عملکرد دانش‌آموز</h1><p style="margin-top:8px">درس دهم فارسی نهم | آرشی دیگر</p><p style="color:#64748b;margin-top:4px">تاریخ: ${date}</p></div><h2>اطلاعات کلی</h2><p><strong>نام دانش‌آموز:</strong> ${state.studentName || '—'}</p><p><strong>سطح فعلی:</strong> ${lvl.title} (سطح ${toPersian(lvl.level)})</p><p><strong>امتیاز تجربه:</strong> ${toPersian(state.xp)} XP</p><div class="stats"><div class="stat"><div class="stat-value">${toPersian(state.gamesPlayed)}</div><div class="stat-label">بازی</div></div><div class="stat"><div class="stat-value">${toPersian(state.totalCorrect)}</div><div class="stat-label">درست</div></div><div class="stat"><div class="stat-value">${toPersian(accuracy)}٪</div><div class="stat-label">دقت</div></div><div class="stat"><div class="stat-value">×${toPersian(state.bestCombo)}</div><div class="stat-label">کمبو</div></div></div><h2>دستاوردها (${toPersian(state.achievements.length)} از ${toPersian(ACHIEVEMENTS.length)})</h2><table><thead><tr><th>دستاورد</th><th>وضعیت</th></tr></thead><tbody>${ACHIEVEMENTS.map(a => `<tr><td>${a.title} — ${a.desc}</td><td>${state.achievements.includes(a.id) ? '✅ باز شده' : '🔒 قفل'}</td></tr>`).join('')}</tbody></table><h2>تاریخچهٔ بازی‌ها</h2><table><thead><tr><th>تاریخ</th><th>حالت</th><th>امتیاز</th><th>درست/کل</th><th>دقت</th></tr></thead><tbody>${state.history.length ? state.history.map(h => `<tr><td>${h.date}</td><td>${h.mode}</td><td>${toPersian(h.score)}</td><td>${toPersian(h.correct)}/${toPersian(h.total)}</td><td>${toPersian(h.accuracy)}٪</td></tr>`).join('') : '<tr><td colspan="5" style="text-align:center;color:#64748b">هنوز بازی‌ای انجام نشده</td></tr>'}</tbody></table><div class="footer"><p>ساخته‌شده توسط آرتین سعیدپور | با راهنمایی استاد محترم جناب آقای حافظی</p><p style="margin-top:6px">© ۱۴۰۵ آرشی دیگر</p></div></body></html>`);
+    win.document.close();
+    setTimeout(() => win.print(), 500);
+}
+
+// ==================== تنظیمات ابزارها ====================
+function toggleFullscreen() { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); }
+function shareSite() { const text = 'سایت آموزشی «آرشی دیگر» — ساخته آرتین سعیدپور'; if (navigator.share) navigator.share({ title: 'آرشی دیگر', text }).catch(() => {}); else { navigator.clipboard?.writeText(text); showToast('📋 کپی شد!'); } }
+function resetProgress() {
+    if (!confirm('همه پیشرفت‌ها پاک شود؟')) return;
+    ['xp','gamesPlayed','totalCorrect','totalAnswered','bestCombo','bestScore','achievements','history','dailyDate','dailyDone','studentName'].forEach(k => DB.del(k));
+    state.xp = 0; state.gamesPlayed = 0; state.totalCorrect = 0; state.totalAnswered = 0;
+    state.bestCombo = 0; state.bestScore = 0; state.achievements = []; state.history = [];
+    state.dailyDate = ''; state.dailyDone = false; state.studentName = '';
+    saveState(); renderProgress(); showToast('پیشرفت‌ها پاک شد');
+}
+function clearAll() { if (!confirm('همه‌چیز پاک شود؟')) return; if (confirm('مطمئنی؟')) { localStorage.clear(); location.reload(); } }
+
+// ==================== ضبط صدا ====================
+let mediaRecorder, audioChunks = [], recordedBlob = null;
+async function startRecording() {
+    try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        mediaRecorder = new MediaRecorder(stream);
+        audioChunks = [];
+        mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+        mediaRecorder.onstop = () => { recordedBlob = new Blob(audioChunks, { type: 'audio/webm' }); document.getElementById('rec-play').disabled = false; showToast('✓ ضبط شد!', 'success'); };
+        mediaRecorder.start();
+        document.getElementById('rec-start').disabled = true;
+        document.getElementById('rec-stop').disabled = false;
+        document.getElementById('rec-play').disabled = true;
+        showToast('🔴 در حال ضبط...');
+    } catch(e) { showToast('دسترسی به میکروفون داده نشد', 'danger'); }
+}
+function stopRecording() { if (mediaRecorder && mediaRecorder.state !== 'inactive') { mediaRecorder.stop(); mediaRecorder.stream.getTracks().forEach(t => t.stop()); document.getElementById('rec-start').disabled = false; document.getElementById('rec-stop').disabled = true; } }
+function playRecording() { if (!recordedBlob) return; const audio = new Audio(URL.createObjectURL(recordedBlob)); audio.play(); }
+
+// ==================== میانبر کیبورد ====================
+document.addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === '1' && currentTab !== 'game') switchTab('home');
+    else if (e.key === '2' && currentTab !== 'game') switchTab('lesson');
+    else if (e.key === '3' && currentTab !== 'game') switchTab('game');
+    else if (e.key === '4' && currentTab !== 'game') switchTab('progress');
+    else if (e.key === '5' && currentTab !== 'game') switchTab('settings');
+    else if (e.key === '6' && currentTab !== 'game') switchTab('about');
+    else if ((e.key === ' ' || e.key === 'Enter') && currentTab === 'game' && nextBtn && !nextBtn.classList.contains('hidden')) { e.preventDefault(); nextQuestion(); }
+    else if (currentTab === 'game' && ['1','2','3','4'].includes(e.key) && !quiz.answered && document.getElementById('game-container').style.display === 'block') {
+        const btns = document.querySelectorAll('#options-container .option-btn:not([disabled])');
+        const idx = parseInt(e.key) - 1;
+        if (btns[idx]) btns[idx].click();
+    }
+});
+
+// ==================== راه‌اندازی ====================
+if (settings.autoTheme) applyAutoTheme();
+applyTheme();
+renderProgress();
+updateDailyButton();
+updatePowerups();
+setDifficulty('medium');
+currentTab = 'home';
+
+// GSAP: انیمیشن quiz mode cards
+setTimeout(() => {
+    if (typeof gsap !== 'undefined') {
+        const cards = document.querySelectorAll('.quiz-mode-card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                gsap.to(card, { scale: 1.05, boxShadow: '0 20px 50px rgba(251,191,36,0.3)', duration: 0.3, ease: 'power2.out' });
+            });
+            card.addEventListener('mouseleave', () => {
+                gsap.to(card, { scale: 1, boxShadow: '0 8px 32px rgba(0,0,0,0.12)', duration: 0.3, ease: 'power2.out' });
+            });
+        });
+    }
+}, 2000);
+
+console.log('✅ آرشی دیگر — همه‌چیز فعال است');
+</script>
+</body>
+</html>
